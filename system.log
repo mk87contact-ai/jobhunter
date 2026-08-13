@@ -248,3 +248,43 @@
 2026-08-13 20:00:11,428 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
 2026-08-13 20:00:11,428 INFO [jobhunter] Podsumowanie: 3 pominiętych, 0 zaktualizowanych, 0 przeanalizowanych.
 2026-08-13 20:00:11,429 INFO [jobhunter] === Zakończono: S:0 G:0 W:0 P:0 Bł:0 ===
+2026-08-13 20:46:03,313 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 20:46:06,152 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 47 po filtrze
+2026-08-13 20:46:06,153 INFO [jobhunter.fetchers] Adzuna: 47 ofert.
+2026-08-13 20:46:07,505 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 20:46:07,506 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 20:46:07,799 INFO [jobhunter.fetchers] [Remotive] surowo 18 ofert (API) → 2 po filtrze
+2026-08-13 20:46:07,800 INFO [jobhunter.fetchers] Remotive: 2 ofert.
+2026-08-13 20:46:07,800 INFO [jobhunter] Pobrano 50 ofert, start analizy...
+2026-08-13 20:46:07,801 INFO [jobhunter] Przetwarzam 20 z 50 ofert (limit=20, kolejność losowa)
+2026-08-13 20:46:07,805 INFO [jobhunter] [Dedup] oferta Business Development Manager B2B SaaS – branża medyczna ma status new – analizowano AI
+2026-08-13 20:46:08,401 INFO [jobhunter] ✅ Business Development Manager B2B SaaS – branża med... → Good Fit (85/100, pewność 80%)
+2026-08-13 20:46:08,417 INFO [jobhunter] [Dedup] oferta Instruktor / Instruktorka Centrum Szkoleniowego Ratownictwa Medycznego ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:08,418 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:08,419 INFO [jobhunter] [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:08,420 INFO [jobhunter] [Dedup] oferta Project Manager k m ma status new – analizowano AI
+2026-08-13 20:46:14,324 INFO [jobhunter] ✅ Project Manager k m... → Poor Fit (20/100, pewność 30%)
+2026-08-13 20:46:14,343 INFO [jobhunter] [Dedup] oferta Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ ma status new – analizowano AI
+2026-08-13 20:46:20,436 INFO [jobhunter] ✅ Senior ABAP Developer z j angielskim - Forecasting... → Poor Fit (20/100, pewność 20%)
+2026-08-13 20:46:20,458 INFO [jobhunter] [Dedup] oferta Program Manager K M ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:20,462 INFO [jobhunter] [Dedup] oferta Vendor Management Analyst B2B – Kraków | Praca hybrydowa ma status new – analizowano AI
+2026-08-13 20:46:26,490 INFO [jobhunter] ✅ Vendor Management Analyst B2B – Kraków | Praca hyb... → Good Fit (60/100, pewność 80%)
+2026-08-13 20:46:26,511 INFO [jobhunter] [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:26,516 INFO [jobhunter] [Dedup] oferta Pełnomocnik ds medycznych ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:26,520 INFO [jobhunter] [Dedup] oferta Manager Działu Sprzedaży B2B ma status new – analizowano AI
+2026-08-13 20:46:32,471 INFO [jobhunter] ✅ Manager Działu Sprzedaży B2B... → Good Fit (60/100, pewność 60%)
+2026-08-13 20:46:32,492 INFO [jobhunter] [Dedup] oferta Specjalista / Specjalistka w Dziale Logistyki Medycznej ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:32,496 INFO [jobhunter] [Dedup] oferta WOJEWÓDZKI KOORDYNATOR/WOJEWÓDZKA KOORDYNATORKA RATOWNICTWA MEDYCZNEGO ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:32,500 INFO [jobhunter] [Dedup] oferta Contract Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:37,810 INFO [jobhunter] [Dedup] oferta Manager Działu Sprzedaży B2B ma status new – analizowano AI
+2026-08-13 20:46:38,518 INFO [jobhunter] ✅ Manager Działu Sprzedaży B2B... → Good Fit (60/100, pewność 60%)
+2026-08-13 20:46:43,811 INFO [jobhunter] [Dedup] oferta Client Project Manager | klienci B2B produkcja i logistyka ma status new – analizowano AI
+2026-08-13 20:46:44,392 INFO [jobhunter] ✅ Client Project Manager | klienci B2B produkcja i l... → Weak Fit (40/100, pewność 40%)
+2026-08-13 20:46:49,809 INFO [jobhunter] [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 20:46:55,806 INFO [jobhunter] [Dedup] oferta IT Project Manager ma status new – analizowano AI
+2026-08-13 20:46:56,385 INFO [jobhunter] ✅ IT Project Manager... → Weak Fit (40/100, pewność 40%)
+2026-08-13 20:47:01,803 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 20:47:07,806 INFO [jobhunter] [Dedup] oferta Business Development Manager B2B SaaS – branża medyczna ma status new – analizowano AI
+2026-08-13 20:47:08,517 INFO [jobhunter] ✅ Business Development Manager B2B SaaS – branża med... → Good Fit (85/100, pewność 80%)
+2026-08-13 20:47:08,531 INFO [jobhunter] Podsumowanie: 11 pominiętych, 0 zaktualizowanych, 9 przeanalizowanych.
+2026-08-13 20:47:08,531 INFO [jobhunter] === Zakończono: S:0 G:5 W:2 P:2 Bł:0 ===
