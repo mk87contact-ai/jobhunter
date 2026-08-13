@@ -3,10 +3,11 @@ import time
 import os
 import signal
 import logging
+import random
 from logging.handlers import RotatingFileHandler
 from datetime import datetime
 from config import (
-    GEMINI_RPM_LIMIT, FREE_TIER_ONLY, GEMINI_MODEL, GEMINI_API_KEY, AI_PROVIDER, GROQ_API_KEY
+    GEMINI_RPM_LIMIT, FREE_TIER_ONLY, GEMINI_MODEL, GEMINI_API_KEY, AI_PROVIDER, GROQ_API_KEY, MAX_OFFERS_PER_RUN
 )
 from db import init_db, insert_job, check_status, get_new_jobs
 from fetchers import fetch_all
@@ -146,13 +147,21 @@ def main():
 
     logger.info(f"Pobrano {len(all_jobs)} ofert, start analizy...")
 
+    # Losowa kolejność + limit przetwarzania
+    random.shuffle(all_jobs)
+    jobs_to_process = all_jobs[:MAX_OFFERS_PER_RUN]
+    logger.info(
+        f"Przetwarzam {len(jobs_to_process)} z {len(all_jobs)} ofert "
+        f"(limit={MAX_OFFERS_PER_RUN}, kolejność losowa)"
+    )
+
     # --- Token bucket throttling ---
     bucket = TokenBucket(GEMINI_RPM_LIMIT)
 
     strong = good = weak = poor = errors = 0
     consecutive_db_errors = 0
 
-    for job in all_jobs:
+    for job in jobs_to_process:
         # Throttling przed każdą analizą
         bucket.consume(1)
 

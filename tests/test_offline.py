@@ -4,6 +4,7 @@ Uruchom: python3 -m pytest tests/test_offline.py -v
 """
 import sys
 import os
+import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from db import _normalize_url, _compute_hash
@@ -70,5 +71,18 @@ def test_fallback_analysis():
     assert fb["classification"] == "Poor Fit"
     assert fb["confidence"] == 0
 
+
+from rate_limiter import GroqRateLimiter
+
+def test_rate_limiter_waits():
+    limiter = GroqRateLimiter(rpm_limit=10)
+    start = time.time()
+    limiter.wait_if_needed()
+    first_done = time.time()
+    limiter.wait_if_needed()
+    second_done = time.time()
+
+    assert first_done - start < 0.1  # pierwsze wywołanie nie czeka
+    assert second_done - first_done >= 5.9  # drugie czeka ~6 sekund
 
 print("✅ Wszystkie testy offline przeszły pomyślnie!")

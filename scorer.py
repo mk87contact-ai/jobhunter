@@ -1,9 +1,27 @@
 import json, time, re, logging
 import requests
 from jsonschema import validate, ValidationError
-from config import AI_PROVIDER, GROQ_API_KEY, GROQ_MODEL, CANDIDATE_PROFILE
+from config import AI_PROVIDER, GROQ_API_KEY, GROQ_MODEL, CANDIDATE_PROFILE, GROQ_RPM_LIMIT
+from validator import validate as validate_func, _extract_json, fallback_analysis
+from rate_limiter import GroqRateLimiter
+from datetime import datetime
 
 logger = logging.getLogger("jobhunter.scorer")
+limiter = GroqRateLimiter(GROQ_RPM_LIMIT)
+
+def _parse_retry_after(value):
+    """Zwraca liczbę sekund z nagłówka Retry-After."""
+    if not value:
+        return 60
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        try:
+            from email.utils import parsedate_to_datetime
+            dt = parsedate_to_datetime(value)
+            return max(1, int((dt - datetime.now(tz=dt.tzinfo)).total_seconds()))
+        except Exception:
+            return 60
 
 SYSTEM_PROMPT = f"""Jesteś asystentem oceny ofert pracy. Profil kandydata:
 Umiejętności: {', '.join(CANDIDATE_PROFILE['skills'])}
@@ -97,7 +115,13 @@ def analyze_job(title, company, description):
     if not GROQ_API_KEY:
         return fallback_analysis("Brak GROQ_API_KEY w .env")
 
-    for attempt in range(3):
+    max_attempts = 3
+    backoff = 5
+
+    for attempt in range(1, max_attempts + 1):
+        # Czekaj zgodnie z limitem RPM
+        limiter.wait_if_needed()
+
         try:
             headers = {
                 "Authorization": f"Bearer {GROQ_API_KEY}",
@@ -117,13 +141,31 @@ def analyze_job(title, company, description):
                 "https://api.groq.com/openai/v1/chat/completions",
                 headers=headers, json=payload, timeout=30
             )
+
             if resp.status_code == 429:
-                logger.warning("Groq 429 – rate limit, czekam...")
-                time.sleep(5 * (attempt + 1))
+                retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
+                if retry_after > 120:
+                    logger.warning(
+                        f"Prawdopodobny dzienny limit Groq wyczerpany "
+                        f"(Retry-After={retry_after}s) – przerywam."
+                    )
+                    return fallback_analysis("Dzienny limit Groq przekroczony")
+                # Krótki limit – czekaj i ponów
+                wait_time = retry_after + 0.5
+                logger.warning(
+                    f"Groq 429 (Retry-After={retry_after}s) – czekam {wait_time:.1f}s"
+                )
+                time.sleep(wait_time)
+                limiter.last_request_time = time.time()  # zaktualizuj po czekaniu
                 continue
+
             if resp.status_code != 200:
                 logger.error(f"Groq error {resp.status_code}: {resp.text[:200]}")
-                continue
+                if attempt < max_attempts:
+                    time.sleep(backoff)
+                    backoff *= 2
+                    continue
+                break
 
             data = resp.json()
             content = data["choices"][0]["message"]["content"]
@@ -135,7 +177,11 @@ def analyze_job(title, company, description):
             return parsed
 
         except Exception as e:
-            logger.warning(f"Próba {attempt+1}/3 nieudana: {e}")
-            time.sleep(2 ** attempt)
+            logger.warning(f"Próba {attempt}/{max_attempts} nieudana: {e}")
+            if attempt < max_attempts:
+                time.sleep(backoff)
+                backoff *= 2
+            else:
+                break
 
     return fallback_analysis("Wszystkie próby nieudane")

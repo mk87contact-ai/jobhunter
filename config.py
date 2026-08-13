@@ -56,3 +56,16 @@ URL_STRIP_PARAMS = os.getenv("URL_STRIP_PARAMS",
 
 ANALYSIS_VERSION = "1.7-groq"
 FREE_TIER_ONLY = os.getenv("FREE_TIER_ONLY", "true").lower() == "true"
+
+# Limit przetwarzanych ofert przy jednym uruchomieniu
+MAX_OFFERS_PER_RUN = int(os.getenv("MAX_OFFERS_PER_RUN", "20"))
+GROQ_RPM_LIMIT = int(os.getenv("GROQ_RPM_LIMIT", "10"))
+
+# Podział słów kluczowych na szerokie (do zapytań API) i filtrujące
+BROAD_KEYWORDS = ["sprzedaż", "manager", "medyczny", "B2B", "logistyka", "ratownictwo"]
+
+# Pełna lista do filtrowania (istniejąca ALL_KEYWORDS)
+FILTER_KEYWORDS = ALL_KEYWORDS
+
+# Połączenie bez duplikatów
+ALL_KEYWORDS = list(dict.fromkeys(BROAD_KEYWORDS + FILTER_KEYWORDS))

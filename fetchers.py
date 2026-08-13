@@ -1,7 +1,7 @@
 import requests
 from requests.adapters import HTTPAdapter, Retry
 from datetime import date, datetime, timezone
-from config import ADZUNA_APP_ID, ADZUNA_APP_KEY, ADZUNA_CATEGORY, ADZUNA_COUNTRY, MAX_ADZUNA_QUERY_WORDS, MY_LOCATION, ALL_KEYWORDS, EXCLUDED_LOCATIONS
+from config import ADZUNA_APP_ID, ADZUNA_APP_KEY, ADZUNA_CATEGORY, ADZUNA_COUNTRY, MAX_ADZUNA_QUERY_WORDS, MY_LOCATION, ALL_KEYWORDS, BROAD_KEYWORDS, EXCLUDED_LOCATIONS
 import logging
 import time
 
@@ -59,7 +59,7 @@ def fetch_adzuna(pages=1):
         return []
     
     query_parts = []
-    for kw in ALL_KEYWORDS[:MAX_ADZUNA_QUERY_WORDS] or ["medyczny"]:
+    for kw in BROAD_KEYWORDS:
         if ' ' in kw:
             query_parts.append(f'"{kw}"')
         else:
