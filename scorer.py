@@ -2,7 +2,7 @@ import json, time, re, logging
 import requests
 from jsonschema import validate, ValidationError
 from config import AI_PROVIDER, GROQ_API_KEY, GROQ_MODEL, CANDIDATE_PROFILE, GROQ_RPM_LIMIT
-from validator import validate as validate_func, _extract_json, fallback_analysis
+from validator import validate_analysis, fallback_analysis
 from rate_limiter import GroqRateLimiter
 from datetime import datetime
 

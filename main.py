@@ -159,6 +159,9 @@ def main():
     bucket = TokenBucket(GEMINI_RPM_LIMIT)
 
     strong = good = weak = poor = errors = 0
+    duplicates_skipped = 0
+    updated_without_ai = 0
+    new_analyzed = 0
     consecutive_db_errors = 0
 
     for job in jobs_to_process:
@@ -169,8 +172,23 @@ def main():
             job["url"], job["title"], job["company"],
             job["location"], job["description"]
         )
+        
         if status == "duplicate":
+            duplicates_skipped += 1
+            logger.info(f"[Dedup] oferta {job['title']} ma status duplicate – pominięto (duplikat)")
             continue
+
+        if status == "updated":
+            updated_without_ai += 1
+            logger.info(f"[Dedup] oferta {job['title']} ma status updated – zaktualizowano bez AI")
+            # Prosta aktualizacja bez AI – zachowujemy dotychczasowe dane, odświeżamy tylko niezbędne
+            # Wymaga funkcji w db.py lub użycia upsert
+            from db import upsert_job
+            upsert_job(job_id, job)
+            continue
+            
+        new_analyzed += 1
+        logger.info(f"[Dedup] oferta {job['title']} ma status new – analizowano AI")
 
         analysis = analyze_job(job["title"], job["company"], job["description"])
         if analysis is None:
@@ -197,42 +215,22 @@ def main():
             "company_report": final["company_analysis"].get("report", ""),
             "company_confidence": final["company_analysis"].get("confidence", "UNKNOWN"),
             "key_factors": final.get("key_factors", {}),
-            "analysis_version": "1.6"
+            "analysis_version": "1.7-groq"
         }
-
-        if status == "updated" and job_id:
-            from db import upsert_job
-            success = upsert_job(job_id, record)
-        else:
-            success, _ = insert_job(record)
-
+        
+        success, _ = insert_job(record)
         if success:
-            consecutive_db_errors = 0
+            if final["classification"] == "Strong Fit": strong += 1
+            elif final["classification"] == "Good Fit": good += 1
+            elif final["classification"] == "Weak Fit": weak += 1
+            else: poor += 1
         else:
             consecutive_db_errors += 1
-            logger.error(
-                f"Błąd zapisu do DB ({consecutive_db_errors}/"
-                f"{CONSECUTIVE_DB_ERRORS_MAX}): {job['title'][:50]}"
-            )
             if consecutive_db_errors >= CONSECUTIVE_DB_ERRORS_MAX:
-                logger.critical(
-                    "Circuit breaker: 5 błędów zapisu z rzędu – przerywam."
-                )
-                send_notification(
-                    "❌ Circuit breaker – błędy DB",
-                    "Sprawdź system.log"
-                )
-                break
+                logger.critical("Zbyt wiele błędów bazy danych, kończę.")
+                sys.exit(1)
 
-        cls = final["classification"]
-        if cls == "Strong Fit":
-            strong += 1
-        elif cls == "Good Fit":
-            good += 1
-        elif cls == "Weak Fit":
-            weak += 1
-        else:
-            poor += 1
+    logger.info(f"Podsumowanie: {duplicates_skipped} pominiętych, {updated_without_ai} zaktualizowanych, {new_analyzed} przeanalizowanych.")
 
     # --- Podsumowanie ---
     summary = f"S:{strong} G:{good} W:{weak} P:{poor} Bł:{errors}"
