@@ -2,32 +2,131 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>JobHunter — Raport analityczny</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHunter — Raport Analityczny</title>
     <style>
-        :root { --primary: #1F4E78; --bg: #F8FAFC; --card: #FFFFFF; --border: #E2E8F0; --text: #1E293B; --warning: #D97706; --danger: #DC2626; --success: #16A34A; }
-        body { font-family: Inter, sans-serif; background-color: var(--bg); color: var(--text); padding: 20px; }
-        .dashboard { max-width: 1000px; margin: auto; }
-        .header { margin-bottom: 20px; }
-        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
-        .card { background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 6px; }
-        .card h3 { margin: 0; font-size: 14px; color: #64748B; }
-        .card p { margin: 5px 0 0; font-size: 20px; font-weight: bold; }
+        :root { 
+            --primary: #1F4E78; --bg: #F8FAFC; --card: #FFFFFF; 
+            --border: #E2E8F0; --text: #1E293B; --muted: #64748B;
+            --warning: #D97706; --danger: #DC2626; --success: #16A34A;
+            --weak: #94A3B8;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; }
+        header { margin-bottom: 30px; border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        h1 { margin: 0; color: var(--primary); font-size: 28px; }
+        .meta { color: var(--muted); font-size: 14px; margin-top: 5px; }
+        
+        .section-title { font-size: 18px; font-weight: bold; margin: 25px 0 15px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* KPI Grid */
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .card h3 { margin: 0; font-size: 13px; color: var(--muted); text-transform: uppercase; }
+        .card p { margin: 10px 0 0; font-size: 24px; font-weight: bold; color: var(--primary); }
+
+        /* Funnel */
+        .funnel { display: flex; align-items: stretch; height: 60px; border-radius: 8px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--border); }
+        .funnel-segment { display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; transition: width 0.3s; }
+        .funnel-legend { display: flex; gap: 20px; font-size: 13px; margin-top: 10px; }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+
+        /* Charts */
+        .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .chart-box { background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 8px; }
+        .bar-container { display: flex; align-items: flex-end; height: 150px; gap: 4px; padding-top: 20px; }
+        .bar { background: var(--primary); flex: 1; min-width: 5px; border-radius: 2px 2px 0 0; position: relative; }
+        .bar:hover { background: var(--warning); }
+        .bar-label { font-size: 8px; color: var(--muted); transform: rotate(-45deg); margin-top: 15px; white-space: nowrap; }
+        
+        .row-bar-container { display: flex; flex-direction: column; gap: 8px; }
+        .row-bar-item { display: flex; align-items: center; gap: 10px; }
+        .row-bar-label { width: 100px; font-size: 12px; color: var(--text); text-align: right; }
+        .row-bar-track { flex: 1; background: var(--bg); height: 12px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+        .row-bar-fill { background: var(--primary); height: 100%; }
+        .row-bar-value { width: 30px; font-size: 12px; font-weight: bold; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; margin-top: 10px; border: 1px solid var(--border); }
+        th { background: #F1F5F9; text-align: left; padding: 12px 15px; font-size: 13px; color: var(--muted); border-bottom: 2px solid var(--border); }
+        td { padding: 10px 15px; font-size: 14px; border-bottom: 1px solid var(--border); }
+        tr:hover { background: #F8FAFC; }
+        .tag { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        .tag-strong { background: var(--success); color: white; }
+        .tag-good { background: #BFDBFE; color: var(--primary); }
+        .tag-weak { background: var(--weak); color: white; }
+        .tag-poor { background: #FEE2E2; color: var(--danger); }
+        a { color: var(--primary); text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-    <div class="dashboard">
-        <div class="header">
+    <div class="container">
+        <header>
             <h1>JobHunter — Raport analityczny</h1>
-            <p>Stan na: 2026-08-13 20:00</p>
-        </div>
+            <div class="meta">Wygenerowano: 2026-08-13 20:45 | Źródła: Adzuna, RemoteOK, Remotive</div>
+        </header>
+
+        <div class="section-title">Kluczowe wskaźniki (KPI)</div>
         <div class="kpi-grid">
-            <div class="card"><h3>Wszystkie aplikacje</h3><p>80</p></div>
-            <div class="card"><h3>Odrzucone (Poor Fit)</h3><p>16</p></div>
-            <div class="card"><h3>Wysoki Fit</h3><p>24</p></div>
+            <div class="card"><h3>Wszystkie oferty</h3><p>80</p></div>
+            <div class="card"><h3>Wysoki Fit (S+G)</h3><p>24</p></div>
+            <div class="card"><h3>Odrzucone (Poor)</h3><p>16</p></div>
+            <div class="card"><h3>Response Rate</h3><p>30.0%</p></div>
             <div class="card"><h3>Wysoka pewność</h3><p>24</p></div>
             <div class="card"><h3>Ryzyko Wysokie</h3><p>0</p></div>
-            <div class="card"><h3>Ryzyko Niskie</h3><p>0</p></div>
         </div>
+
+        <div class="section-title">Lejek dopasowania</div>
+        <div class="funnel">
+            <div class="funnel-segment" style="width: 3.8%; background: var(--success);" title="Strong Fit">3</div>
+            <div class="funnel-segment" style="width: 26.2%; background: #3B82F6;" title="Good Fit">21</div>
+            <div class="funnel-segment" style="width: 50.0%; background: var(--weak);" title="Weak Fit">40</div>
+            <div class="funnel-segment" style="width: 20.0%; background: var(--danger);" title="Poor Fit">16</div>
+        </div>
+        <div class="funnel-legend">
+            <div class="legend-item"><div class="dot" style="background: var(--success);"></div> Strong Fit</div>
+            <div class="legend-item"><div class="dot" style="background: #3B82F6;"></div> Good Fit</div>
+            <div class="legend-item"><div class="dot" style="background: var(--weak);"></div> Weak Fit</div>
+            <div class="legend-item"><div class="dot" style="background: var(--danger);"></div> Poor Fit</div>
+        </div>
+
+        <div class="charts-row">
+            <div>
+                <div class="section-title">Aplikacje w czasie (30 dni)</div>
+                <div class="chart-box">
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0.0%;" title="2026-07-15: 0"><span class="bar-label">07-15</span></div><div class="bar" style="height: 0.0%;" title="2026-07-16: 0"><span class="bar-label">07-16</span></div><div class="bar" style="height: 0.0%;" title="2026-07-17: 0"><span class="bar-label">07-17</span></div><div class="bar" style="height: 0.0%;" title="2026-07-18: 0"><span class="bar-label">07-18</span></div><div class="bar" style="height: 0.0%;" title="2026-07-19: 0"><span class="bar-label">07-19</span></div><div class="bar" style="height: 0.0%;" title="2026-07-20: 0"><span class="bar-label">07-20</span></div><div class="bar" style="height: 0.0%;" title="2026-07-21: 0"><span class="bar-label">07-21</span></div><div class="bar" style="height: 0.0%;" title="2026-07-22: 0"><span class="bar-label">07-22</span></div><div class="bar" style="height: 0.0%;" title="2026-07-23: 0"><span class="bar-label">07-23</span></div><div class="bar" style="height: 0.0%;" title="2026-07-24: 0"><span class="bar-label">07-24</span></div><div class="bar" style="height: 0.0%;" title="2026-07-25: 0"><span class="bar-label">07-25</span></div><div class="bar" style="height: 0.0%;" title="2026-07-26: 0"><span class="bar-label">07-26</span></div><div class="bar" style="height: 0.0%;" title="2026-07-27: 0"><span class="bar-label">07-27</span></div><div class="bar" style="height: 0.0%;" title="2026-07-28: 0"><span class="bar-label">07-28</span></div><div class="bar" style="height: 0.0%;" title="2026-07-29: 0"><span class="bar-label">07-29</span></div><div class="bar" style="height: 0.0%;" title="2026-07-30: 0"><span class="bar-label">07-30</span></div><div class="bar" style="height: 0.0%;" title="2026-07-31: 0"><span class="bar-label">07-31</span></div><div class="bar" style="height: 0.0%;" title="2026-08-01: 0"><span class="bar-label">08-01</span></div><div class="bar" style="height: 0.0%;" title="2026-08-02: 0"><span class="bar-label">08-02</span></div><div class="bar" style="height: 0.0%;" title="2026-08-03: 0"><span class="bar-label">08-03</span></div><div class="bar" style="height: 0.0%;" title="2026-08-04: 0"><span class="bar-label">08-04</span></div><div class="bar" style="height: 0.0%;" title="2026-08-05: 0"><span class="bar-label">08-05</span></div><div class="bar" style="height: 0.0%;" title="2026-08-06: 0"><span class="bar-label">08-06</span></div><div class="bar" style="height: 0.0%;" title="2026-08-07: 0"><span class="bar-label">08-07</span></div><div class="bar" style="height: 0.0%;" title="2026-08-08: 0"><span class="bar-label">08-08</span></div><div class="bar" style="height: 0.0%;" title="2026-08-09: 0"><span class="bar-label">08-09</span></div><div class="bar" style="height: 0.0%;" title="2026-08-10: 0"><span class="bar-label">08-10</span></div><div class="bar" style="height: 0.0%;" title="2026-08-11: 0"><span class="bar-label">08-11</span></div><div class="bar" style="height: 0.0%;" title="2026-08-12: 0"><span class="bar-label">08-12</span></div><div class="bar" style="height: 100.0%;" title="2026-08-13: 80"><span class="bar-label">08-13</span></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="section-title">Podział wg branży</div>
+                <div class="chart-box">
+                    <div class="row-bar-container">
+                        <div class="row-bar-item"><div class="row-bar-label">B2B</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 60.0%;"></div></div><div class="row-bar-value">48</div></div><div class="row-bar-item"><div class="row-bar-label">Sprzedaż</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 33.8%;"></div></div><div class="row-bar-value">27</div></div><div class="row-bar-item"><div class="row-bar-label">Zarządzanie</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 18.8%;"></div></div><div class="row-bar-value">15</div></div><div class="row-bar-item"><div class="row-bar-label">Logistyka</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 8.8%;"></div></div><div class="row-bar-value">7</div></div><div class="row-bar-item"><div class="row-bar-label">Medyczne</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 5.0%;"></div></div><div class="row-bar-value">4</div></div><div class="row-bar-item"><div class="row-bar-label">Ratownictwo</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 3.8%;"></div></div><div class="row-bar-value">3</div></div><div class="row-bar-item"><div class="row-bar-label">Inne</div><div class="row-bar-track"><div class="row-bar-fill" style="width: 3.8%;"></div></div><div class="row-bar-value">3</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Ostatnie 20 ofert</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tytuł</th>
+                    <th>Firma</th>
+                    <th>Lokalizacja</th>
+                    <th>Score</th>
+                    <th>Klasyfikacja</th>
+                    <th>Akcja</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Key Account Manager Retail, Grocery &amp; Food Delivery @ Devire</td><td>Devire</td><td>Warszawa, mazowieckie</td><td>20</td><td><span class="tag tag-poor">Poor Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5821846875?se=WrOCW7yW8RGBbuTxCrH-sA&utm_medium=api&utm_source=c1c1b795&v=E42F8CBCC58E8A4CA5C1E46ED0D323DAF25A093E" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Fleet Operations Project Manager</td><td>Dietly.pl</td><td>Warszawa, mazowieckie</td><td>80</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5744133683?se=WrOCW7yW8RGBbuTxCrH-sA&utm_medium=api&utm_source=c1c1b795&v=DD1D716370B2B364E1F8DF061850A608F3AA67D4" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Pełnomocnik ds medycznych</td><td>Centrum e-Zdrowia</td><td>Warszawa, mazowieckie</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5812257749?se=WrOCW7yW8RGBbuTxCrH-sA&utm_medium=api&utm_source=c1c1b795&v=94C7D06E1F4D4123D6A47D86E35993AD272CB252" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>IT Product Manager z j niemieckim - Customer Technology B2B</td><td>dmTECH Polska</td><td>Rzeszów, podkarpackie</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5830372267?se=WrOCW7yW8RGBbuTxCrH-sA&utm_medium=api&utm_source=c1c1b795&v=0E394E525BEF85502EA2F6786D673E8229A80AF1" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Dyrektor logistyki (K/M) @ Audit HR</td><td>Audit HR</td><td>Gorzów Wielkopolski, lubuskie</td><td>40</td><td><span class="tag tag-weak">Weak Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5821847018?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=11561CE6E7794954C3F56BCCBFEC3E9B8FE0BBCE" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Product Manager</td><td>Property Group Sp. z o.o.</td><td>Warszawa, mazowieckie</td><td>85</td><td><span class="tag tag-strong">Strong Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5827706729?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=1D9ABEBCEB48F7685D230B85133E91417923FF14" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Account Manager @ D-R-O</td><td>D-R-O</td><td>Wólka Kosowska, mazowieckie</td><td>20</td><td><span class="tag tag-poor">Poor Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5775553991?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=B427086CC6A9AEFCCCB9E19C9F04DF8AEB921D16" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Account Manager @ D-R-O</td><td>D-R-O</td><td>Wrocław, dolnośląskie</td><td>20</td><td><span class="tag tag-poor">Poor Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5775553985?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=726CB6757A1376DA79400B5AEDF7BF5BEEAE1EC8" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Specjalista / Specjalistka w Dziale Logistyki Medycznej</td><td>LOTNICZE POGOTOWIE RATUNKOWE</td><td>Warszawa, mazowieckie</td><td>85</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/details/5831664810?utm_medium=api&utm_source=c1c1b795" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Instruktor / Instruktorka Centrum Szkoleniowego Ratownictwa ...</td><td>Lotnicze Pogotowie Ratunkowe</td><td>Warszawa, mazowieckie</td><td>85</td><td><span class="tag tag-strong">Strong Fit</span></td><td><a href="https://www.adzuna.pl/details/5785139335?utm_medium=api&utm_source=c1c1b795" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>IT Product Manager z j niemieckim - Customer Technology B2B</td><td>dmTECH Polska</td><td>Kłodzko, dolnośląskie</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5792385555?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=BFF3C288BA1AFCA2699AE217B14937C768C356BC" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Key Account Manager @ Dogs Plate</td><td>Dogs Plate</td><td>Poznań, wielkopolskie</td><td>20</td><td><span class="tag tag-poor">Poor Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5781570118?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=77C64A161FB191EB1F160BF48D55F2900CA0674D" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Manager Managerka ds analityki i danych</td><td>Bricoman Polska Sp. z o.o.</td><td>Warszawa, mazowieckie</td><td>20</td><td><span class="tag tag-poor">Poor Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5819710447?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=CAA73D3B054880230C3ECB4AA2B63E295109F472" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>IT Product Manager z j niemieckim - Customer Technology B2B</td><td>dmTECH Polska</td><td>Gdańsk, Trójmiasto</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5792385551?se=Xqxj2LuW8RGXcohru1Oc-g&utm_medium=api&utm_source=c1c1b795&v=877F3C7DC93CA4B469D11D56F0B36142B1E9EEF6" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>WOJEWÓDZKI KOORDYNATOR/WOJEWÓDZKA KOORDYNATORKA RATOWNICTWA ...</td><td>Podlaski Urząd Wojewódzki w Białymstoku</td><td>Białystok, podlaskie</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/details/5813198050?utm_medium=api&utm_source=c1c1b795" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Product Manager</td><td>Dietly.pl</td><td>Gdańsk, Trójmiasto</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5838146855?se=IvYgBLaW8RGlpt0ydDONhw&utm_medium=api&utm_source=c1c1b795&v=A8E18BCCBFC8DB4A3ABE96EC9A0FA0809FFFFD79" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Senior Product Manager</td><td>Welyo</td><td>Warszawa, mazowieckie</td><td>85</td><td><span class="tag tag-strong">Strong Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5823875129?se=IvYgBLaW8RGlpt0ydDONhw&utm_medium=api&utm_source=c1c1b795&v=E4678CC6EE21CB3EF950D14230B830E7E26788AE" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Program Manager @ Scalo</td><td>Scalo</td><td>Warszawa, mazowieckie</td><td>40</td><td><span class="tag tag-weak">Weak Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5790474179?se=IvYgBLaW8RGlpt0ydDONhw&utm_medium=api&utm_source=c1c1b795&v=CB570924EF0E7CCB377EB011C95AC8A646D3DA21" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Business Development Manager @ Antal</td><td>Antal</td><td>Kraków, małopolskie</td><td>40</td><td><span class="tag tag-weak">Weak Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5789497021?se=IvYgBLaW8RGlpt0ydDONhw&utm_medium=api&utm_source=c1c1b795&v=123C60A5A74DEA4298B1D2F2D7E53B295664683F" target="_blank">Otwórz &rarr;</a></td></tr><tr><td>Contract Manager</td><td>ITURRI Poland</td><td>Bielsko-Biała, śląskie</td><td>60</td><td><span class="tag tag-good">Good Fit</span></td><td><a href="https://www.adzuna.pl/land/ad/5837532268?se=IvYgBLaW8RGlpt0ydDONhw&utm_medium=api&utm_source=c1c1b795&v=78863BC07FBA51098F30AA827C8A3E73E77E36A5" target="_blank">Otwórz &rarr;</a></td></tr>
+            </tbody>
+        </table>
     </div>
 </body>
 </html>

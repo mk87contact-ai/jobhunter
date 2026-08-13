@@ -85,7 +85,7 @@ def generate_report():
     conn.close()
     
     # HTML Generation
-    html = f"""<!DOCTYPE html>
+    html_content = f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
@@ -219,7 +219,7 @@ def generate_report():
 </html>"""
     
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(html_content)
     logger.info(f"Raport {OUTPUT_FILE} wygenerowany.")
 
 if __name__ == "__main__":
