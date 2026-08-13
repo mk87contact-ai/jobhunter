@@ -1,0 +1,80 @@
+[2026-08-13 04:11:54] === START RUN DAILY ===
+[2026-08-13 04:11:54] Uruchamianie main.py...
+2026-08-13 04:11:54,407 INFO === JobHunter v1.6 (Production) start ===
+2026-08-13 04:11:58,093 INFO [Adzuna] surowo 50 ofert (API) → 42 po filtrze
+2026-08-13 04:11:58,095 INFO Adzuna: 42 ofert.
+2026-08-13 04:11:59,691 INFO [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 04:11:59,693 INFO RemoteOK: 1 ofert.
+2026-08-13 04:12:00,355 INFO [Remotive] surowo 17 ofert (API) → 2 po filtrze
+2026-08-13 04:12:00,355 INFO Remotive: 2 ofert.
+2026-08-13 04:12:00,356 INFO Pobrano 45 ofert, start analizy...
+2026-08-13 04:12:00,356 INFO Przetwarzam 20 z 45 ofert (limit=20, kolejność losowa)
+2026-08-13 04:12:00,358 INFO [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:00,359 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-13 04:12:01,180 INFO ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-13 04:12:01,198 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,199 INFO [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,201 INFO [Dedup] oferta Account Manager @ D-R-O ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,202 INFO [Dedup] oferta Specjalista / Specjalistka w Dziale Logistyki Medycznej ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,203 INFO [Dedup] oferta Pełnomocnik ds medycznych ma status new – analizowano AI
+2026-08-13 04:12:08,157 INFO ✅ Pełnomocnik ds medycznych... → Good Fit (60/100, pewność 80%)
+2026-08-13 04:12:08,173 INFO [Dedup] oferta Account Manager @ D-R-O ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:08,175 INFO [Dedup] oferta Partner Acquisition Specialist (B2B Sales) @ Sigvi ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:08,177 INFO [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:08,178 INFO [Dedup] oferta Nauczyciel / Nauczycielka z ratownictwa medycznego ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:12,360 INFO [Dedup] oferta Fleet Operations Project Manager ma status new – analizowano AI
+2026-08-13 04:12:13,347 INFO ✅ Fleet Operations Project Manager... → Good Fit (80/100, pewność 85%)
+2026-08-13 04:12:18,364 INFO [Dedup] oferta Senior Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:24,360 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:30,358 INFO [Dedup] oferta Specjalista ds logistyki i transportu (chłodnie) @ SALES HR ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:36,360 INFO [Dedup] oferta Key Account Manager Retail, Grocery & Food Delivery @ Devire ma status new – analizowano AI
+2026-08-13 04:12:37,759 INFO ✅ Key Account Manager Retail, Grocery & Food Deliver... → Poor Fit (20/100, pewność 30%)
+2026-08-13 04:12:42,364 INFO [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:48,364 INFO [Dedup] oferta IT PMO Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:54,360 INFO [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-13 04:13:00,359 INFO [Dedup] oferta Manager Managerka ds analityki i danych ma status duplicate – pominięto (duplikat)
+2026-08-13 04:13:00,359 INFO Podsumowanie: 16 pominiętych, 0 zaktualizowanych, 4 przeanalizowanych.
+2026-08-13 04:13:00,359 INFO === Zakończono: S:0 G:3 W:0 P:1 Bł:0 ===
+
+--- TOP 3 ---
+Poor Fit | Key Account Manager Retail, Grocery & Food Delivery @ Devire @ Devire – 20/100
+Good Fit | Fleet Operations Project Manager @ Dietly.pl – 80/100
+Good Fit | Pełnomocnik ds medycznych @ Centrum e-Zdrowia – 60/100
+[2026-08-13 04:13:00] Uruchamianie export_to_excel.py...
+INFO:export_to_excel:Eksport zakończony: dopisano 4 ofert, pominięto 76 duplikatów.
+[master 9685c58] daily run 2026-08-13_04-13
+ 2 files changed, 63 insertions(+)
+ create mode 100755 run_daily.sh
+[2026-08-13 04:13:00] Zatwierdzono zmiany w Git.
+[2026-08-13 04:13:00] === KONIEC RUN DAILY (Czas trwania: 66s) ===
+[2026-08-13 04:13:00] === START RUN DAILY ===
+[2026-08-13 04:13:00] Uruchamianie main.py...
+[2026-08-13 04:13:00] ERROR: Poprzednia instancja skryptu nadal działa. Przerwanie wykonania.
+[2026-08-13 20:00:01] === START RUN DAILY ===
+[2026-08-13 20:00:01] Uruchamianie main.py...
+2026-08-13 20:00:01,617 INFO === JobHunter v1.6 (Production) start ===
+2026-08-13 20:00:09,774 ERROR Adzuna request error: HTTPSConnectionPool(host='api.adzuna.com', port=443): Max retries exceeded with url: /v1/api/jobs/pl/search/1?app_id=c1c1b795&app_key=634129613501958ca212cdf0db3d5fc3&results_per_page=50&what_or=sprzeda%C5%BC+manager+medyczny+B2B+logistyka+ratownictwo&content-type=application%2Fjson (Caused by ResponseError('too many 503 error responses'))
+2026-08-13 20:00:09,774 INFO Adzuna: 0 ofert.
+2026-08-13 20:00:10,949 INFO [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 20:00:10,950 INFO RemoteOK: 1 ofert.
+2026-08-13 20:00:11,408 INFO [Remotive] surowo 18 ofert (API) → 2 po filtrze
+2026-08-13 20:00:11,409 INFO Remotive: 2 ofert.
+2026-08-13 20:00:11,410 INFO Pobrano 3 ofert, start analizy...
+2026-08-13 20:00:11,410 INFO Przetwarzam 3 z 3 ofert (limit=20, kolejność losowa)
+2026-08-13 20:00:11,420 INFO [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-13 20:00:11,424 INFO [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-13 20:00:11,428 INFO [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-13 20:00:11,428 INFO Podsumowanie: 3 pominiętych, 0 zaktualizowanych, 0 przeanalizowanych.
+2026-08-13 20:00:11,429 INFO === Zakończono: S:0 G:0 W:0 P:0 Bł:0 ===
+
+--- TOP 3 ---
+Poor Fit | Key Account Manager Retail, Grocery & Food Delivery @ Devire @ Devire – 20/100
+Good Fit | Fleet Operations Project Manager @ Dietly.pl – 80/100
+Good Fit | Pełnomocnik ds medycznych @ Centrum e-Zdrowia – 60/100
+[2026-08-13 20:00:11] WARNING: Adzuna zwróciła 0 ofert.
+[2026-08-13 20:00:11] Uruchamianie export_to_excel.py...
+INFO:export_to_excel:Eksport zakończony: dopisano 0 ofert, pominięto 80 duplikatów.
+[2026-08-13 20:00:12] Uruchamianie generate_report_html.py...
+INFO:generate_report_html:Raport raport.html wygenerowany.
+[2026-08-13 20:00:12] Brak zmian do zatwierdzenia w Git.
+[2026-08-13 20:00:12] === KONIEC RUN DAILY (Czas trwania: 11s) ===

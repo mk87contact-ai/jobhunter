@@ -1,11 +1,6 @@
 .env
-jobs.db
-__pycache__/
-*.pyc
-system.log
-*.log
-tests/__pycache__/
-.env
 venv/
 __pycache__/
+.pytest_cache/
 *.pyc
+archiwum/

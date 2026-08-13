@@ -9,8 +9,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("export_to_excel")
 
 DB_PATH = "jobs.db"
-EXCEL_PATH = "Personalizacja_CV.xlsx"
-SHEET_NAME = "Baza_Ofert"
+EXCEL_PATH = "JobHunter_Dashboard.xlsx"
+SHEET_NAME = "Aplikacje i Oferty"
 
 def export_jobs_to_excel():
     # 1. Connect to DB and fetch jobs

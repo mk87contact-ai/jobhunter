@@ -1,0 +1,250 @@
+2026-08-13 01:23:00,031 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 01:23:01,444 INFO [jobhunter.fetchers] Adzuna: 0 ofert.
+2026-08-13 01:23:03,011 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 01:23:03,824 INFO [jobhunter.fetchers] Remotive: 1 ofert.
+2026-08-13 01:23:03,824 INFO [jobhunter] Pobrano 2 ofert, start analizy...
+2026-08-13 01:23:04,796 INFO [jobhunter] ✅ Sales Development Representative Attributeâ... → Poor Fit (20/100, pewność 20%)
+2026-08-13 01:23:05,714 INFO [jobhunter] ✅ Inside Sales Contractor... → Weak Fit (40/100, pewność 30%)
+2026-08-13 01:23:05,730 INFO [jobhunter] === Zakończono: S:0 G:0 W:1 P:1 Bł:0 ===
+2026-08-13 01:49:58,023 WARNING [jobhunter] Inny proces jobhunter już działa – wychodzę.
+2026-08-13 01:50:18,202 WARNING [jobhunter] Inny proces jobhunter już działa – wychodzę.
+2026-08-13 01:50:25,584 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 01:50:28,513 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 47 po filtrze
+2026-08-13 01:50:28,513 INFO [jobhunter.fetchers] Adzuna: 47 ofert.
+2026-08-13 01:50:29,999 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 01:50:29,999 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 01:50:30,541 INFO [jobhunter.fetchers] [Remotive] surowo 17 ofert (API) → 1 po filtrze
+2026-08-13 01:50:30,541 INFO [jobhunter.fetchers] Remotive: 1 ofert.
+2026-08-13 01:50:30,542 INFO [jobhunter] Pobrano 49 ofert, start analizy...
+2026-08-13 01:50:31,762 INFO [jobhunter] ✅ Specjalista ds sprzedaży Usług Finansowych B2B @ S... → Poor Fit (20/100, pewność 30%)
+2026-08-13 01:50:32,846 INFO [jobhunter] ✅ Sales Event Manager (B2B ) @ Antal... → Poor Fit (20/100, pewność 30%)
+2026-08-13 01:50:34,073 INFO [jobhunter] ✅ Partner Acquisition Specialist (B2B Sales) @ Sigvi... → Good Fit (60/100, pewność 60%)
+2026-08-13 01:50:35,669 INFO [jobhunter] ✅ Data Engineer B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:50:36,688 INFO [jobhunter] ✅ Inżynier systemowy (Microsoft) (kontrakt B2B) @ So... → Good Fit (60/100, pewność 80%)
+2026-08-13 01:50:37,349 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:50:43,217 INFO [jobhunter] ✅ Analityk sprzedaży @ Antal... → Poor Fit (20/100, pewność 30%)
+2026-08-13 01:50:43,747 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:50:49,698 INFO [jobhunter] ✅ IT Systems Analyst B2B Contract... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:50:50,225 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:50:55,566 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:07,013 INFO [jobhunter] ✅ Specjalista/specjalistka ds. sprzedaży... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:51:07,968 INFO [jobhunter] ✅ Specjalista ds. Sprzedaży (k/m) @ Growton... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:51:08,620 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:14,137 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:25,172 INFO [jobhunter] ✅ Product Designer B2B SaaS... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:51:25,902 INFO [jobhunter] ✅ Specjalista ds. Sprzedaży B2B / Specjalistka ds. S... → Weak Fit (60/100, pewność 40%)
+2026-08-13 01:51:26,271 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:32,286 INFO [jobhunter] ✅ Data Analyst CRM B2B... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:51:32,841 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:38,419 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:49,852 INFO [jobhunter] ✅ Senior Qlik Developer B2B... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:51:51,182 INFO [jobhunter] ✅ Senior Salesforce Developer B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:51:51,836 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:51:58,044 INFO [jobhunter] ✅ Machine Learning Engineer B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:51:58,556 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:04,802 INFO [jobhunter] ✅ Senior Business Analyst B2B... → Good Fit (60/100, pewność 60%)
+2026-08-13 01:52:05,846 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:11,663 INFO [jobhunter] ✅ Kubernetes Platform Engineer B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:52:12,100 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:17,792 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:29,168 INFO [jobhunter] ✅ Dyrektor Działu Sprzedaży @ Winged IT... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:52:29,697 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:35,931 INFO [jobhunter] ✅ Specjalista ds. Assistance Medycznego (k/m) @ Anta... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:52:36,580 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:42,102 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:52:53,343 INFO [jobhunter] ✅ Specjalista/ka z Obsługi Klientów ds. Sprzedaży z ... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:52:54,258 INFO [jobhunter] ✅ Koordynator(ka) Webinarów B2B i B2C (praca projekt... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:52:54,755 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:00,298 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:11,097 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:53:11,601 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:17,509 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:53:18,154 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:24,039 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:53:24,566 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:30,513 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:53:31,159 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:37,179 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:53:37,708 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:43,927 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:53:44,433 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:50,275 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:53:50,913 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:53:56,374 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:54:07,274 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:54:08,329 INFO [jobhunter] ✅ Senior Backend Developer z j niemieckim B2B... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:54:08,859 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:54:14,370 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:54:25,502 INFO [jobhunter] ✅ Business Development Manager TSL @ HR WISE Sp. z o... → Poor Fit (20/100, pewność 30%)
+2026-08-13 01:54:26,216 INFO [jobhunter] ✅ Specjalista ds Rozwoju Sprzedaży SDR... → Weak Fit (40/100, pewność 30%)
+2026-08-13 01:54:26,617 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:54:32,247 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:54:43,524 INFO [jobhunter] ✅ Specjalista ds Rozwoju Sprzedaży SDR... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:54:44,853 INFO [jobhunter] ✅ Specjalista ds. Sprzedaży (K/M) @ AutoBidMaster... → Poor Fit (20/100, pewność 20%)
+2026-08-13 01:54:45,643 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:54:51,178 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:02,262 INFO [jobhunter] ✅ SAP OTC EDI B2B Analyst... → Good Fit (60/100, pewność 80%)
+2026-08-13 01:55:03,490 INFO [jobhunter] ✅ Specjalista ds. sprzedaży B2B... → Weak Fit (40/100, pewność 40%)
+2026-08-13 01:55:04,260 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:09,929 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:21,003 INFO [jobhunter] ✅ Handlowiec – Sprzedaż B2B... → Good Fit (60/100, pewność 70%)
+2026-08-13 01:55:22,061 INFO [jobhunter] ✅ DevOps Engineering - B2B cooperation - Senior... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:55:22,667 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:28,887 INFO [jobhunter] ✅ DevOps Engineer NET Projects B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:55:29,393 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:35,646 INFO [jobhunter] ✅ D365 Business Central Developer B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:55:36,008 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:41,900 INFO [jobhunter] ✅ Data Science Engineer AWS B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:55:42,441 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:47,966 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:55:59,012 INFO [jobhunter] ✅ Fullstack Engineer Nodejs Vuejs B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:55:59,957 INFO [jobhunter] ✅ Data Analyst Digital Commerce B2B... → Weak Fit (20/100, pewność 30%)
+2026-08-13 01:56:00,485 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:56:06,437 INFO [jobhunter] ✅ AI Data Products Consultant B2B... → Good Fit (60/100, pewność 60%)
+2026-08-13 01:56:06,966 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:56:12,479 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:56:23,774 INFO [jobhunter] ✅ Specjalista ds. Sprzedaży B2B... → Good Fit (60/100, pewność 60%)
+2026-08-13 01:56:24,838 INFO [jobhunter] ✅ Specjalista ds. sprzedaży eksportowej... → Poor Fit (20/100, pewność 30%)
+2026-08-13 01:56:25,339 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:56:30,956 WARNING [jobhunter.scorer] Groq 429 – rate limit, czekam...
+2026-08-13 01:56:42,168 INFO [jobhunter] ✅ SAP OTC EDI/B2B Analyst (EMEA) @ Upvanta... → Weak Fit (30/100, pewność 40%)
+2026-08-13 01:56:42,185 INFO [jobhunter] === Zakończono: S:0 G:7 W:34 P:6 Bł:0 ===
+2026-08-13 03:26:29,902 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 03:26:32,920 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 43 po filtrze
+2026-08-13 03:26:32,921 INFO [jobhunter.fetchers] Adzuna: 43 ofert.
+2026-08-13 03:26:34,683 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 03:26:34,685 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 03:26:36,173 INFO [jobhunter.fetchers] [Remotive] surowo 17 ofert (API) → 2 po filtrze
+2026-08-13 03:26:36,174 INFO [jobhunter.fetchers] Remotive: 2 ofert.
+2026-08-13 03:26:36,174 INFO [jobhunter] Pobrano 46 ofert, start analizy...
+2026-08-13 03:26:36,175 INFO [jobhunter] Przetwarzam 20 z 46 ofert (limit=20, kolejność losowa)
+2026-08-13 03:26:36,187 INFO [jobhunter] [Dedup] oferta IT PMO Manager ma status new – analizowano AI
+2026-08-13 03:26:37,157 INFO [jobhunter] ✅ IT PMO Manager... → Good Fit (60/100, pewność 80%)
+2026-08-13 03:26:37,197 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-13 03:26:43,265 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-13 03:26:43,283 INFO [jobhunter] [Dedup] oferta Head of Marketing & Communications ma status new – analizowano AI
+2026-08-13 03:26:49,561 INFO [jobhunter] ✅ Head of Marketing & Communications... → Poor Fit (20/100, pewność 30%)
+2026-08-13 03:26:49,578 INFO [jobhunter] [Dedup] oferta Specjalista ds. Sprzedaży robotów (k/m) @ LSI Software S.A. ma status new – analizowano AI
+2026-08-13 03:26:55,255 INFO [jobhunter] ✅ Specjalista ds. Sprzedaży robotów (k/m) @ LSI Soft... → Weak Fit (40/100, pewność 40%)
+2026-08-13 03:26:55,280 INFO [jobhunter] [Dedup] oferta Specjalista ds logistyki i transportu (chłodnie) @ SALES HR ma status new – analizowano AI
+2026-08-13 03:27:01,494 INFO [jobhunter] ✅ Specjalista ds logistyki i transportu (chłodnie) @... → Weak Fit (60/100, pewność 40%)
+2026-08-13 03:27:01,517 INFO [jobhunter] [Dedup] oferta Program Manager K M ma status new – analizowano AI
+2026-08-13 03:27:07,172 INFO [jobhunter] ✅ Program Manager K M... → Poor Fit (20/100, pewność 30%)
+2026-08-13 03:27:07,197 INFO [jobhunter] [Dedup] oferta Specjalista ds sprzedaży Usług Finansowych B2B @ SALES HR ma status duplicate – pominięto (duplikat)
+2026-08-13 03:27:07,201 INFO [jobhunter] [Dedup] oferta Client Partner (Account Manager) @ iteo S.A. ma status new – analizowano AI
+2026-08-13 03:27:13,269 INFO [jobhunter] ✅ Client Partner (Account Manager) @ iteo S.A.... → Poor Fit (20/100, pewność 30%)
+2026-08-13 03:27:13,284 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-13 03:27:19,220 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-13 03:27:19,243 INFO [jobhunter] [Dedup] oferta DevOps Engineering - B2B cooperation - Senior ma status duplicate – pominięto (duplikat)
+2026-08-13 03:27:19,246 INFO [jobhunter] [Dedup] oferta Fleet Operations Project Manager ma status new – analizowano AI
+2026-08-13 03:27:25,722 INFO [jobhunter] ✅ Fleet Operations Project Manager... → Good Fit (60/100, pewność 60%)
+2026-08-13 03:27:25,741 INFO [jobhunter] [Dedup] oferta Senior SAP Project Manager - Remote B2B ma status new – analizowano AI
+2026-08-13 03:27:31,138 INFO [jobhunter] ✅ Senior SAP Project Manager - Remote B2B... → Good Fit (60/100, pewność 80%)
+2026-08-13 03:27:31,175 INFO [jobhunter] [Dedup] oferta Nauczyciel / Nauczycielka z ratownictwa medycznego ma status new – analizowano AI
+2026-08-13 03:27:37,545 INFO [jobhunter] ✅ Nauczyciel / Nauczycielka z ratownictwa medycznego... → Poor Fit (20/100, pewność 30%)
+2026-08-13 03:27:37,571 INFO [jobhunter] [Dedup] oferta Contract Manager ma status new – analizowano AI
+2026-08-13 03:27:43,531 INFO [jobhunter] ✅ Contract Manager... → Good Fit (60/100, pewność 80%)
+2026-08-13 03:27:43,549 INFO [jobhunter] [Dedup] oferta Business Development Manager @ Antal ma status new – analizowano AI
+2026-08-13 03:27:49,231 INFO [jobhunter] ✅ Business Development Manager @ Antal... → Weak Fit (40/100, pewność 30%)
+2026-08-13 03:27:49,248 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-13 03:27:49,249 INFO [jobhunter] [Dedup] oferta Program Manager @ Scalo ma status new – analizowano AI
+2026-08-13 03:27:55,019 WARNING [jobhunter.scorer] Groq 429 (Retry-After=2s) – czekam 2.5s
+2026-08-13 03:28:05,006 INFO [jobhunter] ✅ Program Manager @ Scalo... → Weak Fit (40/100, pewność 40%)
+2026-08-13 03:28:05,031 INFO [jobhunter] [Dedup] oferta Senior Product Manager ma status new – analizowano AI
+2026-08-13 03:28:10,928 INFO [jobhunter] ✅ Senior Product Manager... → Strong Fit (85/100, pewność 90%)
+2026-08-13 03:28:10,943 INFO [jobhunter] [Dedup] oferta Product Manager ma status new – analizowano AI
+2026-08-13 03:28:16,650 INFO [jobhunter] ✅ Product Manager... → Good Fit (60/100, pewność 80%)
+2026-08-13 03:28:16,676 INFO [jobhunter] [Dedup] oferta Partner Acquisition Specialist (B2B Sales) @ Sigvi ma status duplicate – pominięto (duplikat)
+2026-08-13 03:28:16,679 INFO [jobhunter] Podsumowanie: 4 pominiętych, 0 zaktualizowanych, 16 przeanalizowanych.
+2026-08-13 03:28:16,679 INFO [jobhunter] === Zakończono: S:1 G:7 W:4 P:4 Bł:0 ===
+2026-08-13 04:08:14,225 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 04:08:17,874 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 42 po filtrze
+2026-08-13 04:08:17,875 INFO [jobhunter.fetchers] Adzuna: 42 ofert.
+2026-08-13 04:08:19,225 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 04:08:19,226 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 04:08:20,440 INFO [jobhunter.fetchers] [Remotive] surowo 17 ofert (API) → 2 po filtrze
+2026-08-13 04:08:20,441 INFO [jobhunter.fetchers] Remotive: 2 ofert.
+2026-08-13 04:08:20,441 INFO [jobhunter] Pobrano 45 ofert, start analizy...
+2026-08-13 04:08:20,442 INFO [jobhunter] Przetwarzam 20 z 45 ofert (limit=20, kolejność losowa)
+2026-08-13 04:08:20,461 INFO [jobhunter] [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:20,470 INFO [jobhunter] [Dedup] oferta WOJEWÓDZKI KOORDYNATOR/WOJEWÓDZKA KOORDYNATORKA RATOWNICTWA MEDYCZNEGO ma status new – analizowano AI
+2026-08-13 04:08:21,815 INFO [jobhunter] ✅ WOJEWÓDZKI KOORDYNATOR/WOJEWÓDZKA KOORDYNATORKA RA... → Good Fit (60/100, pewność 70%)
+2026-08-13 04:08:21,830 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-13 04:08:28,205 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-13 04:08:28,242 INFO [jobhunter] [Dedup] oferta Manager Managerka ds analityki i danych ma status new – analizowano AI
+2026-08-13 04:08:33,943 INFO [jobhunter] ✅ Manager Managerka ds analityki i danych... → Poor Fit (20/100, pewność 30%)
+2026-08-13 04:08:33,972 INFO [jobhunter] [Dedup] oferta Client Partner (Account Manager) @ iteo S.A. ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:33,977 INFO [jobhunter] [Dedup] oferta Key Account Manager @ Dogs Plate ma status new – analizowano AI
+2026-08-13 04:08:39,548 INFO [jobhunter] ✅ Key Account Manager @ Dogs Plate... → Poor Fit (20/100, pewność 30%)
+2026-08-13 04:08:39,576 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-13 04:08:45,639 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-13 04:08:45,668 INFO [jobhunter] [Dedup] oferta Business Development Manager TSL @ HR WISE Sp. z o.o. ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:45,683 INFO [jobhunter] [Dedup] oferta Instruktor / Instruktorka Centrum Szkoleniowego Ratownictwa Medycznego ma status new – analizowano AI
+2026-08-13 04:08:51,706 INFO [jobhunter] ✅ Instruktor / Instruktorka Centrum Szkoleniowego Ra... → Strong Fit (85/100, pewność 90%)
+2026-08-13 04:08:51,726 INFO [jobhunter] [Dedup] oferta Senior SAP Project Manager - Remote B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:51,727 INFO [jobhunter] [Dedup] oferta Program Manager K M ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:51,729 INFO [jobhunter] [Dedup] oferta Specjalista / Specjalistka w Dziale Logistyki Medycznej ma status new – analizowano AI
+2026-08-13 04:08:57,698 INFO [jobhunter] ✅ Specjalista / Specjalistka w Dziale Logistyki Medy... → Good Fit (85/100, pewność 80%)
+2026-08-13 04:08:57,721 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:57,725 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-13 04:08:57,730 INFO [jobhunter] [Dedup] oferta Account Manager @ D-R-O ma status new – analizowano AI
+2026-08-13 04:09:04,565 INFO [jobhunter] ✅ Account Manager @ D-R-O... → Poor Fit (20/100, pewność 30%)
+2026-08-13 04:09:04,598 INFO [jobhunter] [Dedup] oferta Account Manager @ D-R-O ma status new – analizowano AI
+2026-08-13 04:09:10,178 INFO [jobhunter] ✅ Account Manager @ D-R-O... → Poor Fit (20/100, pewność 30%)
+2026-08-13 04:09:10,207 INFO [jobhunter] [Dedup] oferta Product Manager ma status new – analizowano AI
+2026-08-13 04:09:15,728 INFO [jobhunter] ✅ Product Manager... → Strong Fit (85/100, pewność 90%)
+2026-08-13 04:09:15,757 INFO [jobhunter] [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-13 04:09:15,762 INFO [jobhunter] [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:09:20,445 INFO [jobhunter] [Dedup] oferta Dyrektor logistyki (K/M) @ Audit HR ma status new – analizowano AI
+2026-08-13 04:09:21,297 INFO [jobhunter] ✅ Dyrektor logistyki (K/M) @ Audit HR... → Weak Fit (40/100, pewność 40%)
+2026-08-13 04:09:21,314 INFO [jobhunter] Podsumowanie: 9 pominiętych, 0 zaktualizowanych, 11 przeanalizowanych.
+2026-08-13 04:09:21,317 INFO [jobhunter] === Zakończono: S:2 G:4 W:1 P:4 Bł:0 ===
+2026-08-13 04:11:54,407 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 04:11:58,093 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 42 po filtrze
+2026-08-13 04:11:58,095 INFO [jobhunter.fetchers] Adzuna: 42 ofert.
+2026-08-13 04:11:59,691 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 04:11:59,693 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 04:12:00,355 INFO [jobhunter.fetchers] [Remotive] surowo 17 ofert (API) → 2 po filtrze
+2026-08-13 04:12:00,355 INFO [jobhunter.fetchers] Remotive: 2 ofert.
+2026-08-13 04:12:00,356 INFO [jobhunter] Pobrano 45 ofert, start analizy...
+2026-08-13 04:12:00,356 INFO [jobhunter] Przetwarzam 20 z 45 ofert (limit=20, kolejność losowa)
+2026-08-13 04:12:00,358 INFO [jobhunter] [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:00,359 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-13 04:12:01,180 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-13 04:12:01,198 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,199 INFO [jobhunter] [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,201 INFO [jobhunter] [Dedup] oferta Account Manager @ D-R-O ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,202 INFO [jobhunter] [Dedup] oferta Specjalista / Specjalistka w Dziale Logistyki Medycznej ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:01,203 INFO [jobhunter] [Dedup] oferta Pełnomocnik ds medycznych ma status new – analizowano AI
+2026-08-13 04:12:08,157 INFO [jobhunter] ✅ Pełnomocnik ds medycznych... → Good Fit (60/100, pewność 80%)
+2026-08-13 04:12:08,173 INFO [jobhunter] [Dedup] oferta Account Manager @ D-R-O ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:08,175 INFO [jobhunter] [Dedup] oferta Partner Acquisition Specialist (B2B Sales) @ Sigvi ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:08,177 INFO [jobhunter] [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:08,178 INFO [jobhunter] [Dedup] oferta Nauczyciel / Nauczycielka z ratownictwa medycznego ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:12,360 INFO [jobhunter] [Dedup] oferta Fleet Operations Project Manager ma status new – analizowano AI
+2026-08-13 04:12:13,347 INFO [jobhunter] ✅ Fleet Operations Project Manager... → Good Fit (80/100, pewność 85%)
+2026-08-13 04:12:18,364 INFO [jobhunter] [Dedup] oferta Senior Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:24,360 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:30,358 INFO [jobhunter] [Dedup] oferta Specjalista ds logistyki i transportu (chłodnie) @ SALES HR ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:36,360 INFO [jobhunter] [Dedup] oferta Key Account Manager Retail, Grocery & Food Delivery @ Devire ma status new – analizowano AI
+2026-08-13 04:12:37,759 INFO [jobhunter] ✅ Key Account Manager Retail, Grocery & Food Deliver... → Poor Fit (20/100, pewność 30%)
+2026-08-13 04:12:42,364 INFO [jobhunter] [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:48,364 INFO [jobhunter] [Dedup] oferta IT PMO Manager ma status duplicate – pominięto (duplikat)
+2026-08-13 04:12:54,360 INFO [jobhunter] [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-13 04:13:00,359 INFO [jobhunter] [Dedup] oferta Manager Managerka ds analityki i danych ma status duplicate – pominięto (duplikat)
+2026-08-13 04:13:00,359 INFO [jobhunter] Podsumowanie: 16 pominiętych, 0 zaktualizowanych, 4 przeanalizowanych.
+2026-08-13 04:13:00,359 INFO [jobhunter] === Zakończono: S:0 G:3 W:0 P:1 Bł:0 ===
+2026-08-13 20:00:01,617 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-13 20:00:09,774 ERROR [jobhunter.fetchers] Adzuna request error: HTTPSConnectionPool(host='api.adzuna.com', port=443): Max retries exceeded with url: /v1/api/jobs/pl/search/1?app_id=c1c1b795&app_key=634129613501958ca212cdf0db3d5fc3&results_per_page=50&what_or=sprzeda%C5%BC+manager+medyczny+B2B+logistyka+ratownictwo&content-type=application%2Fjson (Caused by ResponseError('too many 503 error responses'))
+2026-08-13 20:00:09,774 INFO [jobhunter.fetchers] Adzuna: 0 ofert.
+2026-08-13 20:00:10,949 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 1 po filtrze
+2026-08-13 20:00:10,950 INFO [jobhunter.fetchers] RemoteOK: 1 ofert.
+2026-08-13 20:00:11,408 INFO [jobhunter.fetchers] [Remotive] surowo 18 ofert (API) → 2 po filtrze
+2026-08-13 20:00:11,409 INFO [jobhunter.fetchers] Remotive: 2 ofert.
+2026-08-13 20:00:11,410 INFO [jobhunter] Pobrano 3 ofert, start analizy...
+2026-08-13 20:00:11,410 INFO [jobhunter] Przetwarzam 3 z 3 ofert (limit=20, kolejność losowa)
+2026-08-13 20:00:11,420 INFO [jobhunter] [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-13 20:00:11,424 INFO [jobhunter] [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-13 20:00:11,428 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-13 20:00:11,428 INFO [jobhunter] Podsumowanie: 3 pominiętych, 0 zaktualizowanych, 0 przeanalizowanych.
+2026-08-13 20:00:11,429 INFO [jobhunter] === Zakończono: S:0 G:0 W:0 P:0 Bł:0 ===
