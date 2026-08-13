@@ -1,0 +1,63 @@
+#!/bin/bash
+
+PROJECT_DIR="/home/debian/NEW_OpenToWork/NEW_OPENToWork"
+VENV_PYTHON="$PROJECT_DIR/venv/bin/python3"
+LOG_FILE="$PROJECT_DIR/cron_daily.log"
+LOCK_FILE="/tmp/jobhunter_cron.lock"
+
+cd "$PROJECT_DIR" || exit 1
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG_FILE"
+}
+
+# Blokada przed równoległym uruchomieniem
+exec 200>"$LOCK_FILE"
+if ! flock -n 200; then
+    log "ERROR: Poprzednia instancja skryptu nadal działa. Przerwanie wykonania."
+    exit 1
+fi
+
+START_TIME=$(date +%s)
+log "=== START RUN DAILY ==="
+
+log "Uruchamianie main.py..."
+MAIN_LOG=$(mktemp)
+"$VENV_PYTHON" "$PROJECT_DIR/main.py" > "$MAIN_LOG" 2>&1
+MAIN_STATUS=$?
+
+cat "$MAIN_LOG" >> "$LOG_FILE"
+
+if [ $MAIN_STATUS -ne 0 ]; then
+    log "ERROR: main.py zakończył się błędem (kod: $MAIN_STATUS)."
+    rm -f "$MAIN_LOG"
+    exit 1
+fi
+
+if grep -q "Adzuna: 0 ofert" "$MAIN_LOG"; then
+    log "WARNING: Adzuna zwróciła 0 ofert."
+fi
+rm -f "$MAIN_LOG"
+
+log "Uruchamianie export_to_excel.py..."
+"$VENV_PYTHON" "$PROJECT_DIR/export_to_excel.py" >> "$LOG_FILE" 2>&1
+EXPORT_STATUS=$?
+
+if [ $EXPORT_STATUS -ne 0 ]; then
+    log "ERROR: export_to_excel.py zakończył się błędem (kod: $EXPORT_STATUS)."
+    exit 1
+fi
+
+if [ -d ".git" ]; then
+    if [ -n "$(git status --porcelain)" ]; then
+        git add -A
+        git commit -m "daily run $(date +%F_%H-%M)" >> "$LOG_FILE" 2>&1
+        log "Zatwierdzono zmiany w Git."
+    else
+        log "Brak zmian do zatwierdzenia w Git."
+    fi
+fi
+
+END_TIME=$(date +%s)
+DURATION=$((END_TIME - START_TIME))
+log "=== KONIEC RUN DAILY (Czas trwania: ${DURATION}s) ==="
