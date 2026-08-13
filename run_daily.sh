@@ -48,6 +48,15 @@ if [ $EXPORT_STATUS -ne 0 ]; then
     exit 1
 fi
 
+log "Uruchamianie generate_report_html.py..."
+"$VENV_PYTHON" "$PROJECT_DIR/generate_report_html.py" >> "$LOG_FILE" 2>&1
+REPORT_STATUS=$?
+
+if [ $REPORT_STATUS -ne 0 ]; then
+    log "ERROR: generate_report_html.py zakończył się błędem (kod: $REPORT_STATUS)."
+    exit 1
+fi
+
 if [ -d ".git" ]; then
     if [ -n "$(git status --porcelain)" ]; then
         git add -A

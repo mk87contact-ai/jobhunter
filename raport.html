@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>JobHunter — Raport analityczny</title>
+    <style>
+        :root { --primary: #1F4E78; --bg: #F8FAFC; --card: #FFFFFF; --border: #E2E8F0; --text: #1E293B; --warning: #D97706; --danger: #DC2626; --success: #16A34A; }
+        body { font-family: Inter, sans-serif; background-color: var(--bg); color: var(--text); padding: 20px; }
+        .dashboard { max-width: 1000px; margin: auto; }
+        .header { margin-bottom: 20px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 6px; }
+        .card h3 { margin: 0; font-size: 14px; color: #64748B; }
+        .card p { margin: 5px 0 0; font-size: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>JobHunter — Raport analityczny</h1>
+            <p>Stan na: 2026-08-13 19:13</p>
+        </div>
+        <div class="kpi-grid">
+            <div class="card"><h3>Wszystkie aplikacje</h3><p>80</p></div>
+            <div class="card"><h3>Odrzucone (Poor Fit)</h3><p>16</p></div>
+            <div class="card"><h3>Wysoki Fit</h3><p>24</p></div>
+            <div class="card"><h3>Wysoka pewność</h3><p>24</p></div>
+            <div class="card"><h3>Ryzyko Wysokie</h3><p>0</p></div>
+            <div class="card"><h3>Ryzyko Niskie</h3><p>0</p></div>
+        </div>
+    </div>
+</body>
+</html>
