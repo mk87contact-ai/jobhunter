@@ -8,7 +8,7 @@ from config import URL_STRIP_PARAMS
 from urllib.parse import urlparse, urlunparse, parse_qs, urlencode
 
 logger = logging.getLogger("jobhunter.db")
-DB_PATH = "jobs.db"
+DB_PATH = "/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db"
 
 def _normalize_url(url):
     if not url:
@@ -51,7 +51,12 @@ def init_db():
         key_factors TEXT,
         applied INTEGER DEFAULT 0,
         analysis_version TEXT,
-        created_at TEXT
+        created_at TEXT,
+        salary_min REAL,
+        salary_max REAL,
+        priority TEXT DEFAULT 'MEDIUM',
+        next_action TEXT,
+        next_action_date TEXT
     )''')
     c.execute("CREATE INDEX IF NOT EXISTS idx_content_hash ON jobs(content_hash)")
     c.execute("CREATE INDEX IF NOT EXISTS idx_normalized_url ON jobs(normalized_url)")
@@ -73,36 +78,54 @@ def init_db():
     conn.commit()
     conn.close()
 
-def upsert_risk_factors(job_id, signals: list[int]):
+def upsert_risk_factors(job_id: int, risk_dict: dict) -> bool:
+    """Zapisuje lub aktualizuje ocenę ryzyka dla oferty."""
     conn = sqlite3.connect(DB_PATH, timeout=30)
     c = conn.cursor()
-    total_score = sum(signals)
-    if total_score >= 9:
-        risk_level = 'Wysokie'
-    elif total_score >= 4:
-        risk_level = 'Średnie'
-    else:
-        risk_level = 'Niskie'
-    
+    signals = risk_dict.get("signals", [0]*9)
+    if len(signals) != 9 or not all(s in [0, 1] for s in signals):
+        conn.close()
+        return False
+        
     try:
-        c.execute('''INSERT OR REPLACE INTO risk_factors 
-            (job_id, signal_1, signal_2, signal_3, signal_4, signal_5, signal_6, signal_7, signal_8, signal_9, total_score, risk_level)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
-            (job_id, *signals, total_score, risk_level))
+        c.execute('''INSERT INTO risk_factors 
+            (job_id, signal_1, signal_2, signal_3, signal_4, signal_5, signal_6, signal_7, signal_8, signal_9, total_score, risk_level, risk_engine_version, risk_scored_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(job_id) DO UPDATE SET
+            signal_1=excluded.signal_1, signal_2=excluded.signal_2, signal_3=excluded.signal_3,
+            signal_4=excluded.signal_4, signal_5=excluded.signal_5, signal_6=excluded.signal_6,
+            signal_7=excluded.signal_7, signal_8=excluded.signal_8, signal_9=excluded.signal_9,
+            total_score=excluded.total_score, risk_level=excluded.risk_level,
+            risk_engine_version=excluded.risk_engine_version, risk_scored_at=excluded.risk_scored_at''',
+            (job_id, *signals, risk_dict.get("total_score"), risk_dict.get("risk_level"),
+             risk_dict.get("risk_engine_version"), risk_dict.get("risk_scored_at")))
         conn.commit()
+        return True
     except Exception as e:
         logger.error(f"Upsert risk factors error: {e}")
+        return False
     finally:
         conn.close()
 
-def get_risk_factors(job_id):
+def get_job(job_id: int) -> dict:
+    """Pobiera jeden rekord z jobs po kluczu głównym."""
     conn = sqlite3.connect(DB_PATH, timeout=30)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
-    c.execute("SELECT * FROM risk_factors WHERE job_id=?", (job_id,))
+    c.execute("SELECT * FROM jobs WHERE id=?", (job_id,))
     row = c.fetchone()
     conn.close()
     return dict(row) if row else None
+
+def get_all_jobs() -> list[dict]:
+    """Pobiera wszystkie rekordy z jobs."""
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    c = conn.cursor()
+    c.execute("SELECT * FROM jobs")
+    rows = [dict(r) for r in c.fetchall()]
+    conn.close()
+    return rows
 
 def check_status(url, title, company, location, description):
     norm_url = _normalize_url(url)
@@ -135,8 +158,8 @@ def insert_job(job):
         (source, title, company, location, description, url, normalized_url,
          date_added, content_hash, score, classification, confidence,
          score_reason, ats_keywords, company_report, company_confidence,
-         key_factors, analysis_version, created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', (
+         key_factors, analysis_version, created_at, salary_min, salary_max, priority, next_action, next_action_date)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', (
             job.get("source"), job.get("title"), job.get("company"),
             job.get("location"), job.get("description"), job.get("url"),
             normalized, job.get("date_added"), content_hash,
@@ -145,7 +168,9 @@ def insert_job(job):
             json.dumps(job.get("ats_keywords",[]), ensure_ascii=False),
             job.get("company_report",""), job.get("company_confidence",""),
             json.dumps(job.get("key_factors",{}), ensure_ascii=False),
-            job.get("analysis_version","1.6"), datetime.now().isoformat()
+            job.get("analysis_version","1.6"), datetime.now().isoformat(),
+            job.get("salary_min"), job.get("salary_max"), job.get("priority", "MEDIUM"),
+            job.get("next_action"), job.get("next_action_date")
         ))
         conn.commit()
         return True, c.lastrowid
@@ -183,7 +208,8 @@ def upsert_job(job_id, job):
             normalized_url=?, date_added=?, content_hash=?, score=?,
             classification=?, confidence=?, score_reason=?,
             ats_keywords=?, company_report=?, company_confidence=?,
-            key_factors=?, analysis_version=?, created_at=?
+            key_factors=?, analysis_version=?, created_at=?,
+            salary_min=?, salary_max=?, priority=?, next_action=?, next_action_date=?
             WHERE id=?''', (
             job.get("title"), job.get("company"), job.get("location"),
             job.get("description"), job.get("url"), normalized,
@@ -194,6 +220,8 @@ def upsert_job(job_id, job):
             job.get("company_report",""), job.get("company_confidence",""),
             json.dumps(job.get("key_factors",{}), ensure_ascii=False),
             job.get("analysis_version","1.6"), datetime.now().isoformat(),
+            job.get("salary_min"), job.get("salary_max"), job.get("priority", "MEDIUM"),
+            job.get("next_action"), job.get("next_action_date"),
             job_id
         ))
         conn.commit()
@@ -212,3 +240,161 @@ def get_new_jobs(limit=5):
     rows = [dict(r) for r in c.fetchall()]
     conn.close()
     return rows
+
+def execute_query(query: str, params: tuple = ()) -> bool:
+    """Wykonuje dowolne zapytanie SQL."""
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    try:
+        c = conn.cursor()
+        c.execute(query, params)
+        conn.commit()
+        return True
+    except Exception as e:
+        logger.error(f"Execute query error: {e}")
+        return False
+    finally:
+        conn.close()
+
+def fetch_all(query: str, params: tuple = ()) -> list[dict]:
+    """Pobiera wszystkie rekordy dla zapytania."""
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    try:
+        c = conn.cursor()
+        c.execute(query, params)
+        rows = [dict(r) for r in c.fetchall()]
+        return rows
+    except Exception as e:
+        logger.error(f"Fetch all error: {e}")
+        return []
+    finally:
+        conn.close()
+
+def fetch_one(query: str, params: tuple = ()) -> dict | None:
+    """Pobiera jeden rekord dla zapytania."""
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    try:
+        c = conn.cursor()
+        c.execute(query, params)
+        row = c.fetchone()
+        return dict(row) if row else None
+    except Exception as e:
+        logger.error(f"Fetch one error: {e}")
+        return None
+    finally:
+        conn.close()
+
+def insert_application(job_id: int, profile_id: int = 1, status: str = 'DISCOVERED') -> int:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    c = conn.cursor()
+    created_at = datetime.now().isoformat()
+    try:
+        c.execute('''INSERT INTO applications
+            (job_id, profile_id, status, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?)''',
+            (job_id, profile_id, status, created_at, created_at))
+        conn.commit()
+        return c.lastrowid
+    except Exception as e:
+        logger.error(f"Insert application error: {e}")
+        return -1
+    finally:
+        conn.close()
+
+def list_applications(status: str = None) -> list[dict]:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    try:
+        c = conn.cursor()
+        if status:
+            c.execute("SELECT * FROM applications WHERE status=?", (status,))
+        else:
+            c.execute("SELECT * FROM applications")
+        rows = [dict(r) for r in c.fetchall()]
+        return rows
+    except Exception as e:
+        logger.error(f"List applications error: {e}")
+        return []
+    finally:
+        conn.close()
+
+def insert_task(job_id: int, application_id: int, description: str, due_date: str, priority: str = 'MEDIUM') -> int:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    c = conn.cursor()
+    created_at = datetime.now().isoformat()
+    try:
+        c.execute('''INSERT INTO tasks
+            (job_id, application_id, description, due_date, priority, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)''',
+            (job_id, application_id, description, due_date, priority, created_at))
+        conn.commit()
+        return c.lastrowid
+    except Exception as e:
+        logger.error(f"Insert task error: {e}")
+        return -1
+    finally:
+        conn.close()
+
+def list_open_tasks() -> list[dict]:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    try:
+        c = conn.cursor()
+        c.execute("SELECT * FROM tasks WHERE status = 'OPEN'")
+        rows = [dict(r) for r in c.fetchall()]
+        return rows
+    except Exception as e:
+        logger.error(f"List open tasks error: {e}")
+        return []
+    finally:
+        conn.close()
+
+def complete_task(task_id: int) -> bool:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    c = conn.cursor()
+    try:
+        c.execute("UPDATE tasks SET status = 'DONE' WHERE task_id = ?", (task_id,))
+        conn.commit()
+        return c.rowcount > 0
+    except Exception as e:
+        logger.error(f"Complete task error: {e}")
+        return False
+    finally:
+        conn.close()
+
+def compute_funnel_metrics() -> dict:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    try:
+        c = conn.cursor()
+        # total_jobs
+        c.execute("SELECT COUNT(*) FROM jobs")
+        total_jobs = c.fetchone()[0]
+        # total_applications
+        c.execute("SELECT COUNT(*) FROM applications")
+        total_apps = c.fetchone()[0]
+        
+        # In a real system, these would track status changes (interviewed, offered, accepted)
+        # For this MVP, we define rates based on current application statuses or placeholder values
+        # assuming the pipeline: DISCOVERED -> SHORTLISTED -> READY
+        c.execute("SELECT COUNT(*) FROM applications WHERE status IN ('SHORTLISTED', 'READY')")
+        interviews = c.fetchone()[0] # placeholder
+        
+        # Calculate rates with safety
+        def safe_rate(num, den):
+            return (num / den) * 100 if den > 0 else 0
+            
+        return {
+            "total_jobs": total_jobs,
+            "total_applications": total_apps,
+            "response_rate": safe_rate(total_apps, total_jobs),
+            "interview_rate": safe_rate(interviews, total_apps),
+            "offer_rate": 0, # placeholder
+            "acceptance_rate": 0 # placeholder
+        }
+    except Exception as e:
+        logger.error(f"Funnel metrics error: {e}")
+        return {"total_jobs": 0, "total_applications": 0, "response_rate": 0, "interview_rate": 0, "offer_rate": 0, "acceptance_rate": 0}
+    finally:
+        conn.close()

@@ -9,7 +9,8 @@ from datetime import datetime
 from config import (
     GEMINI_RPM_LIMIT, FREE_TIER_ONLY, GEMINI_MODEL, GEMINI_API_KEY, AI_PROVIDER, GROQ_API_KEY, MAX_OFFERS_PER_RUN
 )
-from db import init_db, insert_job, check_status, get_new_jobs
+from db import init_db, insert_job, check_status, get_new_jobs, upsert_risk_factors, get_job
+import risk_scorer
 from fetchers import fetch_all
 from scorer import analyze_job
 from validator import validate_analysis
@@ -184,7 +185,10 @@ def main():
             # Prosta aktualizacja bez AI – zachowujemy dotychczasowe dane, odświeżamy tylko niezbędne
             # Wymaga funkcji w db.py lub użycia upsert
             from db import upsert_job
-            upsert_job(job_id, job)
+            if upsert_job(job_id, job):
+                record = get_job(job_id)
+                risk_result = risk_scorer.score_risk(record)
+                upsert_risk_factors(job_id, risk_result)
             continue
             
         new_analyzed += 1
@@ -218,8 +222,24 @@ def main():
             "analysis_version": "1.7-groq"
         }
         
-        success, _ = insert_job(record)
+        success, job_id = insert_job(record)
         if success:
+            record_with_id = get_job(job_id)
+            risk_result = risk_scorer.score_risk(record_with_id)
+            upsert_risk_factors(job_id, risk_result)
+            
+            # --- PATCH: Integrate Application and Tasks ---
+            from db import insert_application, insert_task
+            from task_engine import generate_next_actions
+            status_map = {'Strong Fit': 'SHORTLISTED', 'Good Fit': 'READY', 'Weak Fit': 'DISCOVERED', 'Poor Fit': 'REJECTED'}
+            status = status_map.get(final['classification'], 'DISCOVERED')
+            app_id = insert_application(job_id, 1, status)
+            if app_id != -1 and status != 'REJECTED':
+                actions = generate_next_actions(job_id, app_id, status)
+                for action in actions:
+                    insert_task(job_id, app_id, action['description'], action['due_date'])
+            # --- END PATCH ---
+
             if final["classification"] == "Strong Fit": strong += 1
             elif final["classification"] == "Good Fit": good += 1
             elif final["classification"] == "Weak Fit": weak += 1

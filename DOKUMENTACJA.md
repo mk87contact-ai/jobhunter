@@ -1,4 +1,4 @@
-# Stan na dzień: 13 sierpnia 2026, na podstawie commitu: acc6983
+# Stan na dzień: 14 sierpnia 2026, po wdrożeniu Risk Engine
 
 ## 1. Wprowadzenie
 JobHunter to system automatyzacji procesów poszukiwania pracy, który pobiera oferty z portali (Adzuna, RemoteOK, Remotive), ocenia ich dopasowanie do profilu użytkownika za pomocą AI (Groq) i zapisuje w bazie SQLite oraz synchronizuje z arkuszem Excel (dashboard CRM).
@@ -8,74 +8,88 @@ JobHunter to system automatyzacji procesów poszukiwania pracy, który pobiera o
 | Plik | Istnieje? | Ostatnia modyfikacja |
 | :--- | :--- | :--- |
 | config.py | Tak | 2026-08-13 |
-| db.py | Tak | 2026-08-13 |
+| db.py | Tak | 2026-08-14 |
 | fetchers.py | Tak | 2026-08-13 |
 | scorer.py | Tak | 2026-08-13 |
+| risk_scorer.py | Tak | 2026-08-14 |
 | validator.py | Tak | 2026-08-12 |
 | rate_limiter.py | Tak | 2026-08-13 |
-| main.py | Tak | 2026-08-13 |
+| main.py | Tak | 2026-08-14 |
 | report.py | Tak | 2026-08-12 |
-| export_to_excel.py | Tak | 2026-08-13 |
-| generate_report_html.py | Tak | 2026-08-13 |
-| run_daily.sh | Tak | 2026-08-13 |
-| setup_jobhunter_sheet.py | Tak | 2026-08-13 |
+| export_to_excel.py | Tak | 2026-08-14 |
+| generate_report_html.py | Tak | 2026-08-14 |
+| generate_dashboard_data.py | Tak | 2026-08-14 |
+| run_daily.sh | Tak | 2026-08-14 |
 | tests/test_offline.py | Tak | 2026-08-13 |
-| scripts/benchmark_live.py | Tak | 2026-08-13 |
 | requirements.txt | Tak | 2026-08-12 |
-| .env.example | Tak | 2026-08-13 |
-| .gitignore | Tak | 2026-08-13 |
-| Personalizacja_CV.xlsx | Tak | 2026-08-12 |
-| JobHunter_Dashboard.xlsx | Tak | 2026-08-13 |
 
 ## 3. Architektura systemu
 System działa w oparciu o cykl: 
-Cron -> `run_daily.sh` (blokada `flock`) -> `main.py` (fetchers + scorer + db) -> `export_to_excel.py` -> `generate_report_html.py` -> `git commit`.
+Cron -> `run_daily.sh` (blokada `flock`) -> `main.py` (fetchers + scorer + risk_scorer + db) -> `export_to_excel.py` -> `generate_report_html.py` -> `generate_dashboard_data.py` -> `git commit`.
 
 ## 4. Konfiguracja (.env)
-
-| Nazwa zmiennej | Wymagana? | Domyślna wartość | Opis |
-| :--- | :--- | :--- | :--- |
-| ADZUNA_APP_ID | Tak | - | ID aplikacji Adzuna API |
-| ADZUNA_APP_KEY | Tak | - | Klucz aplikacji Adzuna API |
-| ADZUNA_CATEGORY | Nie | (puste) | Tag kategorii Adzuna |
-| ADZUNA_COUNTRY | Nie | pl | Kraj indeksu Adzuna |
-| AI_PROVIDER | Tak | gemini | Dostawca AI (groq/gemini) |
-| GROQ_API_KEY | Tak (jeśli groq) | - | Klucz API Groq |
-| GROQ_MODEL | Nie | llama-3.1-8b-instant | Model Groq |
-| GEMINI_API_KEY | Tak (jeśli gemini) | - | Klucz API Gemini |
-| GEMINI_MODEL | Nie | gemini-3.1-flash-lite | Model Gemini |
-| GEMINI_RPM_LIMIT | Nie | 10 | Limit zapytań na minutę dla Gemini |
-| GROQ_RPM_LIMIT | Nie | 10 | Limit zapytań na minutę dla Groq |
-| MY_LOCATION | Nie | Polska | Preferowana lokalizacja |
-| URL_STRIP_PARAMS | Nie | utm_source,fbclid,... | Parametry URL do usunięcia |
-| FREE_TIER_ONLY | Nie | true | Czy używać tylko darmowych modeli |
-| MAX_OFFERS_PER_RUN | Nie | 20 | Maksymalna liczba ofert na przebieg |
+*Zmienne środowiskowe muszą zawierać klucze API dla Adzuna i Groq.*
 
 ## 5. Baza danych (jobs.db)
 Tabela `jobs` zawiera wszystkie pobrane i ocenione oferty.
-Tabela `risk_factors` zawiera binarne flagi ryzyka (9 sygnałów) oraz ogólny poziom ryzyka (`Niskie`, `Średnie`, `Wysokie`).
+Nowe pola: `salary_min`, `salary_max`, `priority`, `next_action`, `next_action_date`.
+Tabela `risk_factors` zawiera ocenę ryzyka (9 sygnałów, total_score, risk_level, risk_engine_version, risk_scored_at).
+Tabela `applications` zarządza procesem aplikowania na oferty.
+- `app_id` INTEGER PRIMARY KEY AUTOINCREMENT
+- `job_id` INTEGER NOT NULL (FK to jobs.id)
+- `profile_id` INTEGER NOT NULL (FK to master_career_profile.id)
+- `status` TEXT DEFAULT 'DISCOVERED'
+- `applied_at` TEXT
+- `cv_version_id` INTEGER
+- `notes` TEXT
+- `created_at` TEXT
+- `updated_at` TEXT
+Tabela `tasks` zarządza zadaniami operacyjnymi dla aplikacji.
+- `task_id` INTEGER PRIMARY KEY AUTOINCREMENT
+- `job_id` INTEGER NOT NULL (FK to jobs.id)
+- `application_id` INTEGER NOT NULL (FK to applications.app_id)
+- `description` TEXT
+- `due_date` TEXT
+- `status` TEXT DEFAULT 'OPEN'
+- `priority` TEXT DEFAULT 'MEDIUM'
+- `created_at` TEXT
+
+## 7. Opis funkcji i modułów (rozszerzenia)
+
+### 7.3 Zarządzanie aplikacjami (`db.py`)
+- `insert_application(...)`: Rejestruje nową aplikację.
+- `list_applications(...)`: Pobiera listę aplikacji według statusu.
+
+### 7.4 Silnik zadań (`task_engine.py`)
+- `generate_next_actions(...)`: Generuje listę zadań na podstawie statusu aplikacji.
+
+### 7.5 Zarządzanie zadaniami (`db.py`)
+- `insert_task(...)`: Tworzy nowe zadanie.
+- `list_open_tasks(...)`: Pobiera otwarte zadania.
+- `complete_task(...)`: Oznacza zadanie jako wykonane.
+
+### 7.6 Biblioteka treści (`content_library.py`)
+- `content_library`: Przechowuje zbiór osiągnięć i kluczowych informacji kandydata (pobieranych z dokumentów CV).
+- Status `APPROVED` oznacza gotowość treści do użycia w CV/listach.
+
+### 7.7 Fabryka CV (`cv_factory.py`)
+- `cv_versions`: Przechowuje wygenerowane wersje CV w formacie JSON, powiązane z profilem kandydata.
+- `content_json`: Przechowuje pełną treść CV (headline, summary, achievements) w formacie JSON.
 
 ## 6. Integracje API
 - **Adzuna**: Pobiera oferty na podstawie `BROAD_KEYWORDS`.
-- **Groq**: Wykorzystuje `GroqRateLimiter` do zachowania limitów RPM i obsługuje nagłówki `Retry-After`.
+- **Groq**: Wykorzystuje `GroqRateLimiter` do zachowania limitów RPM.
 
 ## 7. Opis funkcji i modułów
 
-### 7.1 Arkusze Excel
-- **JobHunter_Dashboard.xlsx**:
-  - `Aplikacje i Oferty`: Główna baza z ocenami AI.
-  - `Dashboard i Analityka KPI`: Podsumowanie wizualne z formułami.
-- **Personalizacja_CV.xlsx**:
-  - `Baza_Ofert`: Lista ofert do przygotowania CV.
-  - `Mapa_CV`: Fragmenty treści do personalizacji.
+### 7.1 Risk Engine (`risk_scorer.py`)
+Moduł analizujący ofertę pod kątem ryzyka (fake oferty, oszustwa).
+Poziomy ryzyka: Niskie (0-3), Średnie (4-8), Wysokie (9+).
 
 ### 7.2 Kluczowe funkcje
-- `check_status(...)`: Sprawdza, czy oferta jest nowa, czy wymaga aktualizacji.
-- `insert_job(...)`: Zapisuje nową ofertę do bazy.
-- `upsert_job(...)`: Aktualizuje istniejącą ofertę.
-- `fetch_adzuna(...)`: Pobiera dane z Adzuna.
-- `analyze_job(...)`: Wysyła prompt do AI i parsuje odpowiedź JSON.
-- `export_to_excel(...)`: Przenosi dane z SQLite do Excela.
+- `score_risk(...)`: Analizuje ofertę pod kątem ryzyka.
+- `upsert_risk_factors(...)`: Zapisuje ocenę ryzyka w bazie.
+- `generate_dashboard_data.py`: Generuje dane dla dashboardu HTML.
 
 ## 8. Automatyzacja (cron)
 Harmonogram uruchomień (8:00 i 20:00):
@@ -85,11 +99,5 @@ Harmonogram uruchomień (8:00 i 20:00):
 ```
 
 ## 9. Skrypty wspomagające
-- `generate_report_html.py`: Tworzy `raport.html` z wykresami KPI i tabelą.
-- `report.py`: Narzędzie CLI do generowania tekstowych podsumowań rankingu ofert.
-- `scripts/benchmark_live.py`: Test integracyjny sprawdzający poprawność odpowiedzi JSON z API.
-
-## 10. Rozwiązywanie problemów
-- **Błąd 429**: System automatycznie czeka zgodnie z `Retry-After` lub limiterem RPM.
-- **Mojibake**: Naprawione przez wymuszenie kodowania UTF-8 w fetcherach.
-- **0 ofert**: Sprawdź `BROAD_KEYWORDS` w `config.py` lub status API Adzuna.
+- `generate_report_html.py`: Tworzy `raport.html`.
+- `generate_dashboard_data.py`: Tworzy `dashboard_data.json` dla dashboardu interaktywnego.

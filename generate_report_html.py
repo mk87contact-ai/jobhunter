@@ -8,7 +8,7 @@ import html
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("generate_report_html")
 
-DB_PATH = "jobs.db"
+DB_PATH = "/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db"
 OUTPUT_FILE = "raport.html"
 
 # Mapping for industries based on keywords (simplified version)
@@ -78,16 +78,20 @@ def generate_report():
     c.execute("SELECT risk_level, count(*) as count FROM risk_factors GROUP BY risk_level")
     risk_data = {r["risk_level"]: r["count"] for r in c.fetchall()}
 
+    # NEW: Funnel Metrics
+    from db import compute_funnel_metrics
+    funnel_metrics = compute_funnel_metrics()
+
     # 6. Recent 20 Offers
-    c.execute("SELECT title, company, location, score, classification, url FROM jobs ORDER BY created_at DESC LIMIT 20")
+    c.execute("SELECT title, company, location, score, classification, url, priority, next_action FROM jobs ORDER BY created_at DESC LIMIT 20")
     recent_jobs = c.fetchall()
-    
+
     conn.close()
-    
+
     # HTML Generation
     html_content = f"""<!DOCTYPE html>
-<html lang="pl">
-<head>
+    <html lang="pl">
+    <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobHunter — Raport Analityczny</title>
@@ -103,9 +107,9 @@ def generate_report():
         header {{ margin-bottom: 30px; border-bottom: 2px solid var(--primary); padding-bottom: 10px; }}
         h1 {{ margin: 0; color: var(--primary); font-size: 28px; }}
         .meta {{ color: var(--muted); font-size: 14px; margin-top: 5px; }}
-        
+
         .section-title {{ font-size: 18px; font-weight: bold; margin: 25px 0 15px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }}
-        
+
         /* KPI Grid */
         .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }}
         .card {{ background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }}
@@ -126,7 +130,7 @@ def generate_report():
         .bar {{ background: var(--primary); flex: 1; min-width: 5px; border-radius: 2px 2px 0 0; position: relative; }}
         .bar:hover {{ background: var(--warning); }}
         .bar-label {{ font-size: 8px; color: var(--muted); transform: rotate(-45deg); margin-top: 15px; white-space: nowrap; }}
-        
+
         .row-bar-container {{ display: flex; flex-direction: column; gap: 8px; }}
         .row-bar-item {{ display: flex; align-items: center; gap: 10px; }}
         .row-bar-label {{ width: 100px; font-size: 12px; color: var(--text); text-align: right; }}
@@ -147,8 +151,8 @@ def generate_report():
         a {{ color: var(--primary); text-decoration: none; font-weight: bold; }}
         a:hover {{ text-decoration: underline; }}
     </style>
-</head>
-<body>
+    </head>
+    <body>
     <div class="container">
         <header>
             <h1>JobHunter — Raport analityczny</h1>
@@ -165,7 +169,16 @@ def generate_report():
             <div class="card"><h3>Ryzyko Wysokie</h3><p>{risk_data.get('Wysokie', 0)}</p></div>
         </div>
 
-        <div class="section-title">Lejek dopasowania</div>
+        <div class="section-title">Lejek procesu (Funnel Metrics)</div>
+        <div class="kpi-grid">
+            <div class="card"><h3>Response Rate</h3><p>{funnel_metrics['response_rate']:.1f}%</p></div>
+            <div class="card"><h3>Interview Rate</h3><p>{funnel_metrics['interview_rate']:.1f}%</p></div>
+            <div class="card"><h3>Offer Rate</h3><p>{funnel_metrics['offer_rate']:.1f}%</p></div>
+            <div class="card"><h3>Acceptance Rate</h3><p>{funnel_metrics['acceptance_rate']:.1f}%</p></div>
+        </div>
+
+        <div class="section-title">Lejek dopasowania (AI Match)</div>
+
         <div class="funnel">
             <div class="funnel-segment" style="width: {(funnel['Strong Fit']/total*100 if total > 0 else 0):.1f}%; background: var(--success);" title="Strong Fit">{funnel['Strong Fit'] if funnel['Strong Fit'] > 0 else ''}</div>
             <div class="funnel-segment" style="width: {(funnel['Good Fit']/total*100 if total > 0 else 0):.1f}%; background: #3B82F6;" title="Good Fit">{funnel['Good Fit'] if funnel['Good Fit'] > 0 else ''}</div>
@@ -207,11 +220,13 @@ def generate_report():
                     <th>Lokalizacja</th>
                     <th>Score</th>
                     <th>Klasyfikacja</th>
+                    <th>Priorytet</th>
+                    <th>Następne działanie</th>
                     <th>Akcja</th>
                 </tr>
             </thead>
             <tbody>
-                {"".join([f'<tr><td>{html.escape(j["title"][:60])}{"..." if len(j["title"]) > 60 else ""}</td><td>{html.escape(j["company"])}</td><td>{html.escape(j["location"])}</td><td>{j["score"]}</td><td><span class="tag tag-{j["classification"].split()[0].lower()}">{j["classification"]}</span></td><td><a href="{j["url"]}" target="_blank">Otwórz &rarr;</a></td></tr>' for j in recent_jobs])}
+                {"".join([f'<tr><td>{html.escape(j["title"][:60])}{"..." if len(j["title"]) > 60 else ""}</td><td>{html.escape(j["company"])}</td><td>{html.escape(j["location"])}</td><td>{j["score"]}</td><td><span class="tag tag-{j["classification"].split()[0].lower()}">{j["classification"]}</span></td><td>{j["priority"]}</td><td>{html.escape(j["next_action"] or "")}</td><td><a href="{j["url"]}" target="_blank">Otwórz &rarr;</a></td></tr>' for j in recent_jobs])}
             </tbody>
         </table>
     </div>
