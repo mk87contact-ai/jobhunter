@@ -288,3 +288,41 @@
 2026-08-13 20:47:08,517 INFO [jobhunter] ✅ Business Development Manager B2B SaaS – branża med... → Good Fit (85/100, pewność 80%)
 2026-08-13 20:47:08,531 INFO [jobhunter] Podsumowanie: 11 pominiętych, 0 zaktualizowanych, 9 przeanalizowanych.
 2026-08-13 20:47:08,531 INFO [jobhunter] === Zakończono: S:0 G:5 W:2 P:2 Bł:0 ===
+2026-08-14 03:22:37,209 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-14 03:22:39,893 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 41 po filtrze
+2026-08-14 03:22:39,893 INFO [jobhunter.fetchers] Adzuna: 41 ofert.
+2026-08-14 03:22:41,125 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 2 po filtrze
+2026-08-14 03:22:41,125 INFO [jobhunter.fetchers] RemoteOK: 2 ofert.
+2026-08-14 03:22:41,471 INFO [jobhunter.fetchers] [Remotive] surowo 18 ofert (API) → 2 po filtrze
+2026-08-14 03:22:41,471 INFO [jobhunter.fetchers] Remotive: 2 ofert.
+2026-08-14 03:22:41,471 INFO [jobhunter] Pobrano 45 ofert, start analizy...
+2026-08-14 03:22:41,471 INFO [jobhunter] Przetwarzam 20 z 45 ofert (limit=20, kolejność losowa)
+2026-08-14 03:22:41,479 INFO [jobhunter] [Dedup] oferta Business Development Manager @ Antal ma status new – analizowano AI
+2026-08-14 03:22:42,256 INFO [jobhunter] ✅ Business Development Manager @ Antal... → Good Fit (60/100, pewność 80%)
+2026-08-14 03:22:42,274 INFO [jobhunter] [Dedup] oferta Kierownik sprzedaży / Sales Manager @ Soloplan Polska ma status new – analizowano AI
+2026-08-14 03:22:47,993 INFO [jobhunter] ✅ Kierownik sprzedaży / Sales Manager @ Soloplan Pol... → Weak Fit (40/100, pewność 30%)
+2026-08-14 03:22:48,011 INFO [jobhunter] [Dedup] oferta Product Manager ma status new – analizowano AI
+2026-08-14 03:22:54,008 INFO [jobhunter] ✅ Product Manager... → Poor Fit (20/100, pewność 30%)
+2026-08-14 03:22:54,019 INFO [jobhunter] [Dedup] oferta DevOps Engineering - B2B cooperation - Senior ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,020 INFO [jobhunter] [Dedup] oferta Nauczyciel / Nauczycielka z ratownictwa medycznego ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,021 INFO [jobhunter] [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,023 INFO [jobhunter] [Dedup] oferta Business Development Manager TSL @ HR WISE Sp. z o.o. ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,024 INFO [jobhunter] [Dedup] oferta Export Sales Manager @ Antal ma status new – analizowano AI
+2026-08-14 03:23:00,278 INFO [jobhunter] ✅ Export Sales Manager @ Antal... → Weak Fit (40/100, pewność 40%)
+2026-08-14 03:23:00,295 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:00,296 INFO [jobhunter] [Dedup] oferta Wojewódzki koordynator/wojewódzka koordynatorka ratownictwa medycznego ma status new – analizowano AI
+2026-08-14 03:23:06,219 INFO [jobhunter] ✅ Wojewódzki koordynator/wojewódzka koordynatorka ra... → Good Fit (60/100, pewność 60%)
+2026-08-14 03:23:06,233 INFO [jobhunter] [Dedup] oferta Key Account Manager Retail, Grocery & Food Delivery @ Devire ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:06,234 INFO [jobhunter] [Dedup] oferta Client Partner (Account Manager) @ iteo S.A. ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:06,235 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:06,236 INFO [jobhunter] [Dedup] oferta Key Account Manager @ Dogs Plate ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:11,473 INFO [jobhunter] [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:17,474 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-14 03:23:18,149 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-14 03:23:23,473 INFO [jobhunter] [Dedup] oferta Contract Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:29,473 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-14 03:23:30,134 INFO [jobhunter] ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-14 03:23:35,474 INFO [jobhunter] [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:41,479 INFO [jobhunter] [Dedup] oferta Project Manager k m ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:41,480 INFO [jobhunter] Podsumowanie: 13 pominiętych, 0 zaktualizowanych, 7 przeanalizowanych.
+2026-08-14 03:23:41,480 INFO [jobhunter] === Zakończono: S:0 G:4 W:2 P:1 Bł:0 ===

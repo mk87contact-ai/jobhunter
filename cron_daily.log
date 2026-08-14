@@ -129,3 +129,56 @@ Weak Fit | Client Project Manager | klienci B2B produkcja i logistyka @ Big Four
 INFO:export_to_excel:Eksport zakończony: dopisano 9 ofert, pominięto 80 duplikatów.
 [2026-08-13 20:47:08] Uruchamianie generate_report_html.py...
 INFO:generate_report_html:Raport raport.html wygenerowany.
+[master 9ba60a6] daily run 2026-08-13_20-47
+ 5 files changed, 104 insertions(+), 13 deletions(-)
+[2026-08-13 20:47:08] Zatwierdzono zmiany w Git.
+[2026-08-13 20:47:08] === KONIEC RUN DAILY (Czas trwania: 65s) ===
+[2026-08-14 03:22:36] === START RUN DAILY ===
+[2026-08-14 03:22:36] Uruchamianie main.py...
+2026-08-14 03:22:37,209 INFO === JobHunter v1.6 (Production) start ===
+2026-08-14 03:22:39,893 INFO [Adzuna] surowo 50 ofert (API) → 41 po filtrze
+2026-08-14 03:22:39,893 INFO Adzuna: 41 ofert.
+2026-08-14 03:22:41,125 INFO [RemoteOK] surowo 101 ofert (API) → 2 po filtrze
+2026-08-14 03:22:41,125 INFO RemoteOK: 2 ofert.
+2026-08-14 03:22:41,471 INFO [Remotive] surowo 18 ofert (API) → 2 po filtrze
+2026-08-14 03:22:41,471 INFO Remotive: 2 ofert.
+2026-08-14 03:22:41,471 INFO Pobrano 45 ofert, start analizy...
+2026-08-14 03:22:41,471 INFO Przetwarzam 20 z 45 ofert (limit=20, kolejność losowa)
+2026-08-14 03:22:41,479 INFO [Dedup] oferta Business Development Manager @ Antal ma status new – analizowano AI
+2026-08-14 03:22:42,256 INFO ✅ Business Development Manager @ Antal... → Good Fit (60/100, pewność 80%)
+2026-08-14 03:22:42,274 INFO [Dedup] oferta Kierownik sprzedaży / Sales Manager @ Soloplan Polska ma status new – analizowano AI
+2026-08-14 03:22:47,993 INFO ✅ Kierownik sprzedaży / Sales Manager @ Soloplan Pol... → Weak Fit (40/100, pewność 30%)
+2026-08-14 03:22:48,011 INFO [Dedup] oferta Product Manager ma status new – analizowano AI
+2026-08-14 03:22:54,008 INFO ✅ Product Manager... → Poor Fit (20/100, pewność 30%)
+2026-08-14 03:22:54,019 INFO [Dedup] oferta DevOps Engineering - B2B cooperation - Senior ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,020 INFO [Dedup] oferta Nauczyciel / Nauczycielka z ratownictwa medycznego ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,021 INFO [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,023 INFO [Dedup] oferta Business Development Manager TSL @ HR WISE Sp. z o.o. ma status duplicate – pominięto (duplikat)
+2026-08-14 03:22:54,024 INFO [Dedup] oferta Export Sales Manager @ Antal ma status new – analizowano AI
+2026-08-14 03:23:00,278 INFO ✅ Export Sales Manager @ Antal... → Weak Fit (40/100, pewność 40%)
+2026-08-14 03:23:00,295 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:00,296 INFO [Dedup] oferta Wojewódzki koordynator/wojewódzka koordynatorka ratownictwa medycznego ma status new – analizowano AI
+2026-08-14 03:23:06,219 INFO ✅ Wojewódzki koordynator/wojewódzka koordynatorka ra... → Good Fit (60/100, pewność 60%)
+2026-08-14 03:23:06,233 INFO [Dedup] oferta Key Account Manager Retail, Grocery & Food Delivery @ Devire ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:06,234 INFO [Dedup] oferta Client Partner (Account Manager) @ iteo S.A. ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:06,235 INFO [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:06,236 INFO [Dedup] oferta Key Account Manager @ Dogs Plate ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:11,473 INFO [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:17,474 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-14 03:23:18,149 INFO ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-14 03:23:23,473 INFO [Dedup] oferta Contract Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:29,473 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status new – analizowano AI
+2026-08-14 03:23:30,134 INFO ✅ IT Product Manager z j niemieckim - Customer Techn... → Good Fit (60/100, pewność 60%)
+2026-08-14 03:23:35,474 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:41,479 INFO [Dedup] oferta Project Manager k m ma status duplicate – pominięto (duplikat)
+2026-08-14 03:23:41,480 INFO Podsumowanie: 13 pominiętych, 0 zaktualizowanych, 7 przeanalizowanych.
+2026-08-14 03:23:41,480 INFO === Zakończono: S:0 G:4 W:2 P:1 Bł:0 ===
+
+--- TOP 3 ---
+Good Fit | IT Product Manager z j niemieckim - Customer Technology B2B @ dmTECH Polska – 60/100
+Good Fit | IT Product Manager z j niemieckim - Customer Technology B2B @ dmTECH Polska – 60/100
+Good Fit | Wojewódzki koordynator/wojewódzka koordynatorka ratownictwa medycznego @ Podlaski Urząd Wojewódzki w Białymstoku – 60/100
+[2026-08-14 03:23:41] Uruchamianie export_to_excel.py...
+INFO:export_to_excel:Eksport zakończony: dopisano 7 ofert, pominięto 89 duplikatów.
+[2026-08-14 03:23:41] Uruchamianie generate_report_html.py...
+INFO:generate_report_html:Raport raport.html wygenerowany.
