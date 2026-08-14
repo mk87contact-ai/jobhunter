@@ -61,8 +61,16 @@ FREE_TIER_ONLY = os.getenv("FREE_TIER_ONLY", "true").lower() == "true"
 MAX_OFFERS_PER_RUN = int(os.getenv("MAX_OFFERS_PER_RUN", "20"))
 GROQ_RPM_LIMIT = int(os.getenv("GROQ_RPM_LIMIT", "10"))
 
+# Konfiguracja lokalna (RockAndWorkLocal)
+HOME_LOCATION = "41-300 Dąbrowa Górnicza, ul. Krasińskiego"
+PRIMARY_CITY = "Dąbrowa Górnicza"
+PRIMARY_VOIVODESHIP = "śląskie"
+MOBILE_VOIVODESHIPS_SCOPE = ["śląskie", "małopolskie", "opolskie", "świętokrzyskie"]
+MAX_RADIUS_KM = 100
+ROCK_AND_WORK_KEYWORDS = ["zlecenie", "usługi", "transport", "logistyka", "montaż", "serwis", "B2B", "freelance"]
+
 # Podział słów kluczowych na szerokie (do zapytań API) i filtrujące
-BROAD_KEYWORDS = ["sprzedaż", "manager", "medyczny", "B2B", "logistyka", "ratownictwo"]
+BROAD_KEYWORDS = ["sprzedaż", "manager", "medyczny", "B2B", "logistyka", "ratownictwo"] + ROCK_AND_WORK_KEYWORDS
 
 # Pełna lista do filtrowania (istniejąca ALL_KEYWORDS)
 FILTER_KEYWORDS = ALL_KEYWORDS

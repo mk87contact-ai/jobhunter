@@ -1,0 +1,38 @@
+[Unit]
+Description=PiTail Cockpit — Telemetryczny kokpit LCD
+Documentation=https://strefa360.pl
+After=network.target multi-user.target
+# Uruchom po zalogowaniu — fb1 musi być gotowy
+After=systemd-udev-settle.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+
+# Ścieżka do skryptu
+ExecStart=/usr/bin/python3 /opt/pitail-cockpit/pitail-cockpit.py
+
+# SDL / framebuffer — zmienne środowiskowe
+Environment="SDL_VIDEODRIVER=fbcon"
+Environment="SDL_FBDEV=/dev/fb1"
+Environment="SDL_MOUSEDRV=evdev"
+Environment="SDL_MOUSEDEV=/dev/input/touchscreen"
+Environment="DISPLAY="
+Environment="PYTHONUNBUFFERED=1"
+
+# Restart przy crashu (nie przy ręcznym stop)
+Restart=on-failure
+RestartSec=5s
+
+# Log do journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pitail-cockpit
+
+# Zabezpieczenia (ograniczone bo potrzebujemy /dev/fb1)
+PrivateTmp=true
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target

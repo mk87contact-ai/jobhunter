@@ -1,0 +1,85 @@
+{
+    "meta": {
+        "programName": "JOBHUNTER",
+        "subtitle": "Career Intelligence CRM",
+        "organization": "Michał Kosiński"
+    },
+    "funnel": [
+        {
+            "label": "Oferty pobrane",
+            "value": 109
+        },
+        {
+            "label": "Oferty ocenione",
+            "value": 109
+        },
+        {
+            "label": "Oferty po filtrze Veto",
+            "value": 85
+        },
+        {
+            "label": "Oferty TOP-match",
+            "value": 3
+        }
+    ],
+    "kpis": [
+        {
+            "label": "Średni Match Rate",
+            "value": "40.6%",
+            "format": "percent"
+        },
+        {
+            "label": "Średnie Widełki (Min/Max)",
+            "value": "0k - 0k",
+            "format": "currency"
+        },
+        {
+            "label": "Wskaźnik Ryzyka",
+            "value": "109",
+            "format": "number"
+        },
+        {
+            "label": "Efektywność (Top-Match)",
+            "value": "3",
+            "format": "number"
+        },
+        {
+            "label": "Response Rate",
+            "value": "1.8%",
+            "format": "percent"
+        },
+        {
+            "label": "Interview Rate",
+            "value": "0.0%",
+            "format": "percent"
+        }
+    ],
+    "monthly": [],
+    "recruitmentPipeline": {
+        "cards": [
+            {
+                "title": "Job Intelligence",
+                "description": "Analiza rynku i ofert"
+            },
+            {
+                "title": "Career Profile",
+                "description": "Dopasowanie do persony"
+            },
+            {
+                "title": "Document Factory",
+                "description": "Generowanie CV i listów"
+            },
+            {
+                "title": "CRM Pipeline",
+                "description": "Zarządzanie procesem"
+            }
+        ]
+    },
+    "financial": {
+        "hidden": true
+    },
+    "insights": [
+        "System gotowy do pracy.",
+        "Uzupełnij moduły FAZY F."
+    ]
+}

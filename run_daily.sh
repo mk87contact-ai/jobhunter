@@ -57,6 +57,15 @@ if [ $REPORT_STATUS -ne 0 ]; then
     exit 1
 fi
 
+log "Uruchamianie generate_dashboard_data.py..."
+"$VENV_PYTHON" "$PROJECT_DIR/generate_dashboard_data.py" >> "$LOG_FILE" 2>&1
+DASHBOARD_STATUS=$?
+
+if [ $DASHBOARD_STATUS -ne 0 ]; then
+    log "ERROR: generate_dashboard_data.py zakończył się błędem (kod: $DASHBOARD_STATUS)."
+    exit 1
+fi
+
 if [ -d ".git" ]; then
     if [ -n "$(git status --porcelain)" ]; then
         git add -A

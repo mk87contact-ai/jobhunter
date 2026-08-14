@@ -363,6 +363,25 @@ def complete_task(task_id: int) -> bool:
     finally:
         conn.close()
 
+def update_external_profile_data(profile_id, linkedin_url=None, external_hr_id=None, extra_data=None) -> bool:
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    c = conn.cursor()
+    try:
+        c.execute('''UPDATE master_career_profile 
+            SET linkedin_url = COALESCE(?, linkedin_url),
+                external_hr_id = COALESCE(?, external_hr_id),
+                external_profile_data = COALESCE(?, external_profile_data),
+                updated_at = ?
+            WHERE id = ?''',
+            (linkedin_url, external_hr_id, json.dumps(extra_data) if extra_data else None, datetime.now().isoformat(), profile_id))
+        conn.commit()
+        return c.rowcount > 0
+    except Exception as e:
+        logger.error(f"Update external profile data error: {e}")
+        return False
+    finally:
+        conn.close()
+
 def compute_funnel_metrics() -> dict:
     conn = sqlite3.connect(DB_PATH, timeout=30)
     conn.row_factory = sqlite3.Row

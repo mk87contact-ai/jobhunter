@@ -326,3 +326,60 @@
 2026-08-14 03:23:41,479 INFO [jobhunter] [Dedup] oferta Project Manager k m ma status duplicate – pominięto (duplikat)
 2026-08-14 03:23:41,480 INFO [jobhunter] Podsumowanie: 13 pominiętych, 0 zaktualizowanych, 7 przeanalizowanych.
 2026-08-14 03:23:41,480 INFO [jobhunter] === Zakończono: S:0 G:4 W:2 P:1 Bł:0 ===
+2026-08-14 05:44:39,740 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-14 05:44:41,865 INFO [jobhunter.fetchers] [Adzuna] surowo 50 ofert (API) → 47 po filtrze
+2026-08-14 05:44:41,866 INFO [jobhunter.fetchers] Adzuna: 47 ofert.
+2026-08-14 05:44:43,215 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 2 po filtrze
+2026-08-14 05:44:43,216 INFO [jobhunter.fetchers] RemoteOK: 2 ofert.
+2026-08-14 05:44:43,525 INFO [jobhunter.fetchers] [Remotive] surowo 18 ofert (API) → 4 po filtrze
+2026-08-14 05:44:43,525 INFO [jobhunter.fetchers] Remotive: 4 ofert.
+2026-08-14 05:44:43,525 INFO [jobhunter.fetchers] [RockAndWorkLocal] Rozpoczynam wyszukiwanie: Dąbrowa Górnicza, zasięg: ['śląskie', 'małopolskie', 'opolskie', 'świętokrzyskie']
+2026-08-14 05:44:43,525 INFO [jobhunter.fetchers] [RockAndWorkLocal] Znaleziono 0 ofert (moduł w fazie wdrożenia struktury)
+2026-08-14 05:44:43,525 INFO [jobhunter.fetchers] RockAndWorkLocal: 0 ofert.
+2026-08-14 05:44:43,526 INFO [jobhunter] Pobrano 53 ofert, start analizy...
+2026-08-14 05:44:43,526 INFO [jobhunter] Przetwarzam 20 z 53 ofert (limit=20, kolejność losowa)
+2026-08-14 05:44:43,527 INFO [jobhunter] [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:43,528 INFO [jobhunter] [Dedup] oferta Dyrektor logistyki (K/M) @ Audit HR ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:43,529 INFO [jobhunter] [Dedup] oferta Działaj z nami w logistyce - Kokotów - od zaraz ma status new – analizowano AI
+2026-08-14 05:44:44,175 INFO [jobhunter] ✅ Działaj z nami w logistyce - Kokotów - od zaraz... → Poor Fit (20/100, pewność 30%)
+2026-08-14 05:44:44,201 INFO [jobhunter] [Dedup] oferta Business Development Manager TSL @ HR WISE Sp. z o.o. ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:44,202 INFO [jobhunter] [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:44,203 INFO [jobhunter] [Dedup] oferta Kierownik sprzedaży / Sales Manager @ Soloplan Polska ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:44,205 INFO [jobhunter] [Dedup] oferta Specjalista ds. transportu (K/M) @ Audit HR ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:44,206 INFO [jobhunter] [Dedup] oferta Key Account Manager Retail, Grocery & Food Delivery @ Devire ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:44,207 INFO [jobhunter] [Dedup] oferta Freelance Writer ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:44,208 INFO [jobhunter] [Dedup] oferta Machine Learning Engineer B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:49,533 INFO [jobhunter] [Dedup] oferta Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ ma status duplicate – pominięto (duplikat)
+2026-08-14 05:44:55,534 INFO [jobhunter] [Dedup] oferta Sales Event Manager (B2B ) @ Antal ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:01,527 INFO [jobhunter] [Dedup] oferta Freelance Copywriter ma status new – analizowano AI
+2026-08-14 05:45:02,070 INFO [jobhunter] ✅ Freelance Copywriter... → Poor Fit (20/100, pewność 30%)
+2026-08-14 05:45:07,534 INFO [jobhunter] [Dedup] oferta Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:13,534 INFO [jobhunter] [Dedup] oferta Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B ma status new – analizowano AI
+2026-08-14 05:45:14,087 INFO [jobhunter] ✅ Senior Data Engineer z jniemieckim lub angielskim ... → Good Fit (60/100, pewność 60%)
+2026-08-14 05:45:19,531 INFO [jobhunter] [Dedup] oferta Specjalista ds logistyki i transportu (chłodnie) @ SALES HR ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:25,535 INFO [jobhunter] [Dedup] oferta Account Manager @ D-R-O ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:31,529 INFO [jobhunter] [Dedup] oferta Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:37,531 INFO [jobhunter] [Dedup] oferta Senior Qlik Developer B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:43,534 INFO [jobhunter] [Dedup] oferta Senior Business Analyst B2B ma status duplicate – pominięto (duplikat)
+2026-08-14 05:45:43,534 INFO [jobhunter] Podsumowanie: 17 pominiętych, 0 zaktualizowanych, 3 przeanalizowanych.
+2026-08-14 05:45:43,534 INFO [jobhunter] === Zakończono: S:0 G:1 W:0 P:2 Bł:0 ===
+2026-08-14 08:00:01,720 INFO [jobhunter] === JobHunter v1.6 (Production) start ===
+2026-08-14 08:00:09,215 ERROR [jobhunter.fetchers] Adzuna request error: HTTPSConnectionPool(host='api.adzuna.com', port=443): Max retries exceeded with url: /v1/api/jobs/pl/search/1?app_id=c1c1b795&app_key=634129613501958ca212cdf0db3d5fc3&results_per_page=50&what_or=sprzeda%C5%BC+manager+medyczny+B2B+logistyka+ratownictwo+zlecenie+us%C5%82ugi+transport+logistyka+monta%C5%BC+serwis+B2B+freelance&content-type=application%2Fjson (Caused by ResponseError('too many 503 error responses'))
+2026-08-14 08:00:09,215 INFO [jobhunter.fetchers] Adzuna: 0 ofert.
+2026-08-14 08:00:10,860 INFO [jobhunter.fetchers] [RemoteOK] surowo 101 ofert (API) → 2 po filtrze
+2026-08-14 08:00:10,861 INFO [jobhunter.fetchers] RemoteOK: 2 ofert.
+2026-08-14 08:00:11,241 INFO [jobhunter.fetchers] [Remotive] surowo 18 ofert (API) → 4 po filtrze
+2026-08-14 08:00:11,242 INFO [jobhunter.fetchers] Remotive: 4 ofert.
+2026-08-14 08:00:11,242 INFO [jobhunter.fetchers] [RockAndWorkLocal] Rozpoczynam wyszukiwanie: Dąbrowa Górnicza, zasięg: ['śląskie', 'małopolskie', 'opolskie', 'świętokrzyskie']
+2026-08-14 08:00:11,243 INFO [jobhunter.fetchers] [RockAndWorkLocal] Znaleziono 0 ofert (moduł w fazie wdrożenia struktury)
+2026-08-14 08:00:11,243 INFO [jobhunter.fetchers] RockAndWorkLocal: 0 ofert.
+2026-08-14 08:00:11,244 INFO [jobhunter] Pobrano 6 ofert, start analizy...
+2026-08-14 08:00:11,244 INFO [jobhunter] Przetwarzam 6 z 6 ofert (limit=20, kolejność losowa)
+2026-08-14 08:00:11,255 INFO [jobhunter] [Dedup] oferta Freelance Writer ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,260 INFO [jobhunter] [Dedup] oferta Freelance Copywriter ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,265 INFO [jobhunter] [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,268 INFO [jobhunter] [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,272 INFO [jobhunter] [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,274 INFO [jobhunter] [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,274 INFO [jobhunter] Podsumowanie: 6 pominiętych, 0 zaktualizowanych, 0 przeanalizowanych.
+2026-08-14 08:00:11,275 INFO [jobhunter] === Zakończono: S:0 G:0 W:0 P:0 Bł:0 ===

@@ -1,0 +1,1381 @@
+{
+  "generated_at": "2026-08-14T03:52:55.967181",
+  "root": "/home/debian/NEW_OpenToWork/NEW_OPENToWork",
+  "module_graph": {
+    "db.py": {
+      "functions": [
+        "_normalize_url",
+        "_compute_hash",
+        "init_db",
+        "upsert_risk_factors",
+        "get_risk_factors",
+        "check_status",
+        "insert_job",
+        "upsert_job",
+        "get_new_jobs"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "config"
+      ],
+      "error": null
+    },
+    "validator.py": {
+      "functions": [
+        "validate_analysis",
+        "fallback_analysis",
+        "classify_score"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "generate_report_html.py": {
+      "functions": [
+        "generate_report"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "pitail-cockpit.py": {
+      "functions": [
+        "action_kill_switch",
+        "action_net_restart",
+        "action_iptables_reset",
+        "action_show_ip",
+        "main",
+        "__init__",
+        "_loop_metrics",
+        "_collect_metrics",
+        "_loop_network",
+        "_collect_network",
+        "_collect_timeline",
+        "stop",
+        "snapshot",
+        "__init__",
+        "_bar",
+        "_label",
+        "_hline",
+        "_vline",
+        "_panel",
+        "draw_header",
+        "draw_metrics",
+        "draw_network",
+        "draw_processes",
+        "draw_timeline",
+        "draw_buttons",
+        "draw_statusbar",
+        "flash_button",
+        "load_font"
+      ],
+      "classes": [
+        "SystemData",
+        "Renderer"
+      ],
+      "local_dependencies": [],
+      "error": null
+    },
+    "fetchers.py": {
+      "functions": [
+        "_parse_retry_after",
+        "_location_excluded",
+        "_location_acceptable",
+        "_matches_keywords",
+        "fetch_adzuna",
+        "fetch_remoteok",
+        "fetch_remotive",
+        "fetch_all"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "config"
+      ],
+      "error": null
+    },
+    "extract_cvs.py": {
+      "functions": [
+        "extract_text_from_pdf",
+        "extract_text_from_docx",
+        "analyze_cvs"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "analyze_cvs_groq.py": {
+      "functions": [
+        "extract_text",
+        "call_groq"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "config"
+      ],
+      "error": null
+    },
+    "setup_jobhunter_sheet.py": {
+      "functions": [
+        "setup_dashboard"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "config.py": {
+      "functions": [],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "export_to_excel.py": {
+      "functions": [
+        "export_jobs_to_excel"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "create_excel.py": {
+      "functions": [
+        "create_excel_workbook"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "jobhunter_system_audit.py": {
+      "functions": [
+        "find_files",
+        "analyze_python_file",
+        "build_dependency_graph",
+        "inspect_sqlite",
+        "inspect_excel",
+        "readiness_verdict",
+        "main"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "rate_limiter.py": {
+      "functions": [
+        "__init__",
+        "wait_if_needed"
+      ],
+      "classes": [
+        "GroqRateLimiter"
+      ],
+      "local_dependencies": [],
+      "error": null
+    },
+    "main.py": {
+      "functions": [
+        "send_notification",
+        "acquire_lock",
+        "sigint_handler",
+        "main",
+        "__init__",
+        "consume"
+      ],
+      "classes": [
+        "TokenBucket"
+      ],
+      "local_dependencies": [
+        "config",
+        "db",
+        "fetchers",
+        "scorer",
+        "validator"
+      ],
+      "error": null
+    },
+    "report.py": {
+      "functions": [
+        "generate_report"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "db"
+      ],
+      "error": null
+    },
+    "update_excel.py": {
+      "functions": [
+        "update_workbook"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "scorer.py": {
+      "functions": [
+        "_parse_retry_after",
+        "fallback_analysis",
+        "_extract_json",
+        "analyze_job"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "config",
+        "rate_limiter",
+        "validator"
+      ],
+      "error": null
+    },
+    "backup_procedure.py": {
+      "functions": [
+        "get_git_info",
+        "get_db_stats",
+        "run_integrity_check",
+        "calculate_sha256",
+        "backup_procedure"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "tests/test_offline.py": {
+      "functions": [
+        "test_normalize_url_removes_utm",
+        "test_normalize_url_preserves_path",
+        "test_compute_hash_is_stable",
+        "test_compute_hash_differs_for_diff_content",
+        "test_classify_score",
+        "test_validate_correct_data",
+        "test_validate_missing_key",
+        "test_fallback_analysis",
+        "test_rate_limiter_waits"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "db",
+        "rate_limiter",
+        "validator"
+      ],
+      "error": null
+    },
+    "scripts/benchmark_live.py": {
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "scorer",
+        "validator"
+      ],
+      "error": null
+    },
+    "ver. 1.0/db.py": {
+      "functions": [
+        "get_conn",
+        "_normalize",
+        "content_hash",
+        "init_db",
+        "check_status",
+        "is_duplicate",
+        "_common_fields",
+        "insert_job",
+        "upsert_job",
+        "get_new_jobs"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "ver. 1.0/validator.py": {
+      "functions": [
+        "validate_analysis",
+        "fallback_analysis",
+        "classify_score"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "ver. 1.0/config.py": {
+      "functions": [
+        "validate_config"
+      ],
+      "classes": [],
+      "local_dependencies": [],
+      "error": null
+    },
+    "ver. 1.0/main.py": {
+      "functions": [
+        "log",
+        "send_notification",
+        "main"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "config",
+        "db",
+        "fetchers",
+        "scorer",
+        "validator"
+      ],
+      "error": null
+    },
+    "ver. 1.0/report.py": {
+      "functions": [
+        "_safe_json",
+        "generate_report"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "db"
+      ],
+      "error": null
+    },
+    "ver. 1.0/scorer.py": {
+      "functions": [
+        "_extract_json",
+        "verify_model",
+        "analyze_job"
+      ],
+      "classes": [],
+      "local_dependencies": [
+        "config"
+      ],
+      "error": null
+    }
+  },
+  "databases": [
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db",
+      "tables": {
+        "jobs": {
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": true
+            },
+            {
+              "name": "source",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "location",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "url",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "normalized_url",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "date_added",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "content_hash",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "score",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "classification",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "confidence",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "score_reason",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "ats_keywords",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company_report",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company_confidence",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "key_factors",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "applied",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "analysis_version",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            }
+          ],
+          "foreign_keys": [],
+          "row_count": 96
+        },
+        "risk_factors": {
+          "columns": [
+            {
+              "name": "job_id",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": true
+            },
+            {
+              "name": "signal_1",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_2",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_3",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_4",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_5",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_6",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_7",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_8",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_9",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "total_score",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "risk_level",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "table": "jobs",
+              "from": "job_id",
+              "to": "id"
+            }
+          ],
+          "row_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/backup/20260814_030550/recovery_test.db",
+      "tables": {
+        "jobs": {
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": true
+            },
+            {
+              "name": "source",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "location",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "url",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "normalized_url",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "date_added",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "content_hash",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "score",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "classification",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "confidence",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "score_reason",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "ats_keywords",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company_report",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company_confidence",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "key_factors",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "applied",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "analysis_version",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            }
+          ],
+          "foreign_keys": [],
+          "row_count": 89
+        },
+        "risk_factors": {
+          "columns": [
+            {
+              "name": "job_id",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": true
+            },
+            {
+              "name": "signal_1",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_2",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_3",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_4",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_5",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_6",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_7",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_8",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_9",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "total_score",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "risk_level",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "table": "jobs",
+              "from": "job_id",
+              "to": "id"
+            }
+          ],
+          "row_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/backup/20260814_030550/jobs.db",
+      "tables": {
+        "jobs": {
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": true
+            },
+            {
+              "name": "source",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "location",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "url",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "normalized_url",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "date_added",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "content_hash",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "score",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "classification",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "confidence",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "score_reason",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "ats_keywords",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company_report",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "company_confidence",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "key_factors",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "applied",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "analysis_version",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            }
+          ],
+          "foreign_keys": [],
+          "row_count": 89
+        },
+        "risk_factors": {
+          "columns": [
+            {
+              "name": "job_id",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": true
+            },
+            {
+              "name": "signal_1",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_2",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_3",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_4",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_5",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_6",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_7",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_8",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "signal_9",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "total_score",
+              "type": "INTEGER",
+              "notnull": false,
+              "pk": false
+            },
+            {
+              "name": "risk_level",
+              "type": "TEXT",
+              "notnull": false,
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "table": "jobs",
+              "from": "job_id",
+              "to": "id"
+            }
+          ],
+          "row_count": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "excel_files": [
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/JobHunter_Dashboard.xlsx",
+      "sheets": {
+        "Aplikacje i Oferty": {
+          "max_row": 97,
+          "max_col": 11,
+          "header": [
+            "ID",
+            "Data Aplikacji",
+            "Tytuł Stanowiska",
+            "Nazwa Firmy",
+            "Lokalizacja",
+            "Dział/Technologia",
+            "Stawka (PLN)",
+            "Dopasowanie CV (%)",
+            "Status Aplikacji",
+            "Link",
+            "Uwagi"
+          ],
+          "data_row_count": 96
+        },
+        "Dashboard i Analityka KPI": {
+          "max_row": 3,
+          "max_col": 2,
+          "header": [
+            "Metryka",
+            "Wartość"
+          ],
+          "data_row_count": 2
+        },
+        "Statystyki Systemu": {
+          "max_row": 1,
+          "max_col": 2,
+          "header": [
+            "Metryka",
+            "Wartość"
+          ],
+          "data_row_count": 0
+        },
+        "Konfiguracja": {
+          "max_row": 1,
+          "max_col": 2,
+          "header": [
+            "Typ",
+            "Wartość"
+          ],
+          "data_row_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/Personalizacja_CV.xlsx",
+      "sheets": {
+        "Baza_Ofert": {
+          "max_row": 81,
+          "max_col": 10,
+          "header": [
+            "ID",
+            "Data dodania",
+            "Tytuł oferty",
+            "Firma",
+            "Lokalizacja",
+            "Link",
+            "Status",
+            "Dopasowane CV",
+            "Kluczowe słowa ATS",
+            "Notatki"
+          ],
+          "data_row_count": 80
+        },
+        "Słowa_Kluczowe_ATS": {
+          "max_row": 20,
+          "max_col": 5,
+          "header": [
+            "Kategoria",
+            "Słowo kluczowe",
+            "Synonimy",
+            "Sekcja CV",
+            "Przykład użycia"
+          ],
+          "data_row_count": 19
+        },
+        "Mapa_CV": {
+          "max_row": 5,
+          "max_col": 5,
+          "header": [
+            "CV",
+            "Numer sekcji",
+            "Nazwa sekcji",
+            "Opis zawartości",
+            "Przykładowe frazy"
+          ],
+          "data_row_count": 4
+        },
+        "Personalizacja": {
+          "max_row": 1,
+          "max_col": 5,
+          "header": [
+            "Sekcja CV",
+            "Sugerowana treść",
+            "Wymagane słowa ATS",
+            "Czy użyć?",
+            "Finalna treść do wklejenia"
+          ],
+          "data_row_count": 0
+        },
+        "KPI": {
+          "max_row": 2,
+          "max_col": 2,
+          "header": [
+            "Wskaźnik",
+            "Wartość"
+          ],
+          "data_row_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/archiwum/JobHunter_CRM_Dashboard(2).xlsx",
+      "sheets": {
+        "Baza_Aplikacji": {
+          "max_row": 210,
+          "max_col": 19,
+          "header": [
+            "ID",
+            "Data aplikacji",
+            "Firma",
+            "Stanowisko",
+            "Branża",
+            "Źródło",
+            "Etap",
+            "Data zmiany etapu",
+            "Następne działanie",
+            "Termin działania",
+            "Widełki płacowe",
+            "Link do oferty",
+            "Notatki",
+            "Dni od aplikacji",
+            "Dni bez zmiany etapu",
+            "Wymaga follow-up?",
+            "Duplikat (Firma+Stanowisko)?",
+            "Już aplikowałeś do tej firmy?",
+            "Ryzyko fake (z Weryfikacja_Ofert)"
+          ],
+          "data_row_count": 209
+        },
+        "Weryfikacja_Ofert": {
+          "max_row": 104,
+          "max_col": 15,
+          "header": [
+            "Weryfikacja wiarygodności oferty — wykrywanie fake rekrutacji",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "data_row_count": 103
+        },
+        "Dashboard_BI": {
+          "max_row": 49,
+          "max_col": 6,
+          "header": [
+            "JobHunter — Dashboard rekrutacyjny",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "data_row_count": 48
+        },
+        "KPI": {
+          "max_row": 17,
+          "max_col": 2,
+          "header": [
+            "KPI — Skuteczność procesu rekrutacyjnego",
+            null
+          ],
+          "data_row_count": 16
+        }
+      },
+      "error": null
+    },
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/archiwum/Personalizacja_CV_backup.xlsx",
+      "sheets": {
+        "Baza_Ofert": {
+          "max_row": 1,
+          "max_col": 10,
+          "header": [
+            "ID",
+            "Data dodania",
+            "Tytuł oferty",
+            "Firma",
+            "Lokalizacja",
+            "Link",
+            "Status",
+            "Dopasowane CV",
+            "Kluczowe słowa ATS",
+            "Notatki"
+          ],
+          "data_row_count": 0
+        },
+        "Słowa_Kluczowe_ATS": {
+          "max_row": 20,
+          "max_col": 5,
+          "header": [
+            "Kategoria",
+            "Słowo kluczowe",
+            "Synonimy",
+            "Sekcja CV",
+            "Przykład użycia"
+          ],
+          "data_row_count": 19
+        },
+        "Mapa_CV": {
+          "max_row": 5,
+          "max_col": 5,
+          "header": [
+            "CV",
+            "Numer sekcji",
+            "Nazwa sekcji",
+            "Opis zawartości",
+            "Przykładowe frazy"
+          ],
+          "data_row_count": 4
+        },
+        "Personalizacja": {
+          "max_row": 1,
+          "max_col": 5,
+          "header": [
+            "Sekcja CV",
+            "Sugerowana treść",
+            "Wymagane słowa ATS",
+            "Czy użyć?",
+            "Finalna treść do wklejenia"
+          ],
+          "data_row_count": 0
+        },
+        "KPI": {
+          "max_row": 2,
+          "max_col": 2,
+          "header": [
+            "Wskaźnik",
+            "Wartość"
+          ],
+          "data_row_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "path": "/home/debian/NEW_OpenToWork/NEW_OPENToWork/archiwum/JobHunter_CRM_Dashboard(1).xlsx",
+      "sheets": {
+        "Baza_Aplikacji": {
+          "max_row": 210,
+          "max_col": 19,
+          "header": [
+            "ID",
+            "Data aplikacji",
+            "Firma",
+            "Stanowisko",
+            "Branża",
+            "Źródło",
+            "Etap",
+            "Data zmiany etapu",
+            "Następne działanie",
+            "Termin działania",
+            "Widełki płacowe",
+            "Link do oferty",
+            "Notatki",
+            "Dni od aplikacji",
+            "Dni bez zmiany etapu",
+            "Wymaga follow-up?",
+            "Duplikat (Firma+Stanowisko)?",
+            "Już aplikowałeś do tej firmy?",
+            "Ryzyko fake (z Weryfikacja_Ofert)"
+          ],
+          "data_row_count": 209
+        },
+        "Weryfikacja_Ofert": {
+          "max_row": 104,
+          "max_col": 15,
+          "header": [
+            "Weryfikacja wiarygodności oferty — wykrywanie fake rekrutacji",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "data_row_count": 103
+        },
+        "Dashboard_BI": {
+          "max_row": 49,
+          "max_col": 6,
+          "header": [
+            "JobHunter — Dashboard rekrutacyjny",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "data_row_count": 48
+        },
+        "KPI": {
+          "max_row": 17,
+          "max_col": 2,
+          "header": [
+            "KPI — Skuteczność procesu rekrutacyjnego",
+            null
+          ],
+          "data_row_count": 16
+        }
+      },
+      "error": null
+    }
+  ],
+  "critical_blockers": [
+    "Brak tabeli `Wizerunki` (Cztery persony zawodowe z wagami — rdzeń systemu scoringowego) w żadnej znalezionej bazie SQLite.",
+    "Brak tabeli `Bloki_Sukcesu` (Atomowe bloki sukcesu STAR — bez nich Fabryka Dokumentów nie ma treści) w żadnej znalezionej bazie SQLite.",
+    "Brak tabeli `Kompetencje` (Słownik kompetencji do dopasowania ofert) w żadnej znalezionej bazie SQLite.",
+    "Brak tabeli `Powiazania_Kompetencji` (Powiązania blok↔kompetencja z dowodem biegłości) w żadnej znalezionej bazie SQLite.",
+    "Brak tabeli `Skarbiec_Dowodow` (Pliki/linki dowodowe do bloków sukcesu) w żadnej znalezionej bazie SQLite.",
+    "Brak tabeli `Siec_Kontaktow` (Baza kontaktów networkingowych) w żadnej znalezionej bazie SQLite.",
+    "Brak tabeli `Aplikacje` (Śledzenie wysłanych aplikacji i statusów) w żadnej znalezionej bazie SQLite.",
+    "Brak pliku `personal_brand.py` (Generator treści + Quality Gate (FAZA F))."
+  ],
+  "warnings": [],
+  "missing_faza_f_tables": [
+    "achievement_blocks",
+    "achievement_portfolio_versions",
+    "achievement_portfolios",
+    "content_library",
+    "content_tags",
+    "master_career_profile",
+    "network_contacts",
+    "network_interactions",
+    "network_opportunities",
+    "personal_brand_metrics",
+    "profile_gap_analysis",
+    "profile_recommendations",
+    "publication_schedule",
+    "publication_versions",
+    "publications"
+  ]
+}

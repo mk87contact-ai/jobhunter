@@ -17,7 +17,7 @@ def export_jobs_to_excel():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
-    c.execute("SELECT id, date_added, title, company, location, url, ats_keywords FROM jobs")
+    c.execute("SELECT id, date_added, title, company, location, url, ats_keywords, salary_min, salary_max, priority, next_action, next_action_date FROM jobs")
     jobs = c.fetchall()
     conn.close()
 
@@ -48,7 +48,7 @@ def export_jobs_to_excel():
             
         ats_keywords = ", ".join(json.loads(job["ats_keywords"] or "[]"))
         
-        # ID, Data dodania, Tytuł, Firma, Lokalizacja, Link, Status, Dopasowane CV, Kluczowe słowa ATS, Notatki
+        # ID, Data dodania, Tytuł, Firma, Lokalizacja, Link, Status, Dopasowane CV, Kluczowe słowa ATS, Notatki, Salary Min, Salary Max, Priority, Next Action, Next Action Date
         ws.append([
             job["id"],
             job["date_added"],
@@ -59,7 +59,12 @@ def export_jobs_to_excel():
             "Nowa",
             None,
             ats_keywords,
-            None
+            None,
+            job["salary_min"],
+            job["salary_max"],
+            job["priority"],
+            job["next_action"],
+            job["next_action_date"]
         ])
         added_count += 1
         existing_urls.add(url)

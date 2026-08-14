@@ -182,3 +182,48 @@ Good Fit | Wojewódzki koordynator/wojewódzka koordynatorka ratownictwa medyczn
 INFO:export_to_excel:Eksport zakończony: dopisano 7 ofert, pominięto 89 duplikatów.
 [2026-08-14 03:23:41] Uruchamianie generate_report_html.py...
 INFO:generate_report_html:Raport raport.html wygenerowany.
+[master c2f574c] daily run 2026-08-14_03-23
+ 10 files changed, 299 insertions(+), 13 deletions(-)
+ create mode 100644 AUDIT_REPORT.md
+ create mode 100644 backup/20260814_030550/jobs.db
+ create mode 100644 backup/20260814_030550/manifest.json
+ create mode 100644 backup/20260814_030550/recovery_test.db
+ create mode 100755 backup_procedure.py
+[2026-08-14 03:23:42] Zatwierdzono zmiany w Git.
+[2026-08-14 03:23:42] === KONIEC RUN DAILY (Czas trwania: 66s) ===
+[2026-08-14 08:00:01] === START RUN DAILY ===
+[2026-08-14 08:00:01] Uruchamianie main.py...
+2026-08-14 08:00:01,720 INFO === JobHunter v1.6 (Production) start ===
+2026-08-14 08:00:09,215 ERROR Adzuna request error: HTTPSConnectionPool(host='api.adzuna.com', port=443): Max retries exceeded with url: /v1/api/jobs/pl/search/1?app_id=c1c1b795&app_key=634129613501958ca212cdf0db3d5fc3&results_per_page=50&what_or=sprzeda%C5%BC+manager+medyczny+B2B+logistyka+ratownictwo+zlecenie+us%C5%82ugi+transport+logistyka+monta%C5%BC+serwis+B2B+freelance&content-type=application%2Fjson (Caused by ResponseError('too many 503 error responses'))
+2026-08-14 08:00:09,215 INFO Adzuna: 0 ofert.
+2026-08-14 08:00:10,860 INFO [RemoteOK] surowo 101 ofert (API) → 2 po filtrze
+2026-08-14 08:00:10,861 INFO RemoteOK: 2 ofert.
+2026-08-14 08:00:11,241 INFO [Remotive] surowo 18 ofert (API) → 4 po filtrze
+2026-08-14 08:00:11,242 INFO Remotive: 4 ofert.
+2026-08-14 08:00:11,242 INFO [RockAndWorkLocal] Rozpoczynam wyszukiwanie: Dąbrowa Górnicza, zasięg: ['śląskie', 'małopolskie', 'opolskie', 'świętokrzyskie']
+2026-08-14 08:00:11,243 INFO [RockAndWorkLocal] Znaleziono 0 ofert (moduł w fazie wdrożenia struktury)
+2026-08-14 08:00:11,243 INFO RockAndWorkLocal: 0 ofert.
+2026-08-14 08:00:11,244 INFO Pobrano 6 ofert, start analizy...
+2026-08-14 08:00:11,244 INFO Przetwarzam 6 z 6 ofert (limit=20, kolejność losowa)
+2026-08-14 08:00:11,255 INFO [Dedup] oferta Freelance Writer ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,260 INFO [Dedup] oferta Freelance Copywriter ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,265 INFO [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,268 INFO [Dedup] oferta Sales Development Representative Attributeâ ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,272 INFO [Dedup] oferta Inside Sales Contractor ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,274 INFO [Dedup] oferta Head of Marketing & Communications ma status duplicate – pominięto (duplikat)
+2026-08-14 08:00:11,274 INFO Podsumowanie: 6 pominiętych, 0 zaktualizowanych, 0 przeanalizowanych.
+2026-08-14 08:00:11,275 INFO === Zakończono: S:0 G:0 W:0 P:0 Bł:0 ===
+
+--- TOP 3 ---
+Good Fit | Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B @ dmTECH Polska – 60/100
+Poor Fit | Freelance Copywriter @ Coalition Technologies  – 20/100
+Poor Fit | Działaj z nami w logistyce - Kokotów - od zaraz @ OTTO WORK FORCE CENTRAL EUROPE SP. Z O.O. – 20/100
+[2026-08-14 08:00:11] WARNING: Adzuna zwróciła 0 ofert.
+[2026-08-14 08:00:11] Uruchamianie export_to_excel.py...
+INFO:export_to_excel:Eksport zakończony: dopisano 0 ofert, pominięto 109 duplikatów.
+[2026-08-14 08:00:11] Uruchamianie generate_report_html.py...
+INFO:generate_report_html:Raport raport.html wygenerowany.
+[2026-08-14 08:00:11] Uruchamianie generate_dashboard_data.py...
+Dane dashboardu zapisane w /home/debian/NEW_OpenToWork/NEW_OPENToWork/dashboard_data.json
+[2026-08-14 08:00:11] Brak zmian do zatwierdzenia w Git.
+[2026-08-14 08:00:11] === KONIEC RUN DAILY (Czas trwania: 10s) ===

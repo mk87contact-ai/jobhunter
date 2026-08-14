@@ -1,11 +1,29 @@
 import requests
 from requests.adapters import HTTPAdapter, Retry
 from datetime import date, datetime, timezone
-from config import ADZUNA_APP_ID, ADZUNA_APP_KEY, ADZUNA_CATEGORY, ADZUNA_COUNTRY, MAX_ADZUNA_QUERY_WORDS, MY_LOCATION, ALL_KEYWORDS, BROAD_KEYWORDS, EXCLUDED_LOCATIONS
+from config import ADZUNA_APP_ID, ADZUNA_APP_KEY, ADZUNA_CATEGORY, ADZUNA_COUNTRY, MAX_ADZUNA_QUERY_WORDS, MY_LOCATION, ALL_KEYWORDS, BROAD_KEYWORDS, EXCLUDED_LOCATIONS, PRIMARY_CITY, MOBILE_VOIVODESHIPS_SCOPE, ROCK_AND_WORK_KEYWORDS
 import logging
 import time
 
 logger = logging.getLogger("jobhunter.fetchers")
+
+# ... (other code)
+
+def fetch_rock_and_work_local():
+    """
+    Moduł wyszukujący lokalne zlecenia i usługi w określonym zasięgu geograficznym.
+    Obecnie implementacja typu 'stub' (szkielet) dla weryfikacji.
+    """
+    logger.info(f"[RockAndWorkLocal] Rozpoczynam wyszukiwanie: {PRIMARY_CITY}, zasięg: {MOBILE_VOIVODESHIPS_SCOPE}")
+    
+    # Symulacja pobrania danych lokalnych
+    results = []
+    
+    # W przyszłości: integracja z lokalnymi tablicami ogłoszeń, OLX (API/scraping), 
+    # portalami zleceniowymi typu Useme, itp.
+    
+    logger.info(f"[RockAndWorkLocal] Znaleziono 0 ofert (moduł w fazie wdrożenia struktury)")
+    return results
 
 REQUEST_TIMEOUT = 15
 TODAY = date.today().isoformat()
@@ -230,7 +248,8 @@ def fetch_all():
     for name, fn in (
         ("Adzuna", fetch_adzuna),
         ("RemoteOK", fetch_remoteok),
-        ("Remotive", fetch_remotive)
+        ("Remotive", fetch_remotive),
+        ("RockAndWorkLocal", fetch_rock_and_work_local)
     ):
         try:
             jobs = fn()

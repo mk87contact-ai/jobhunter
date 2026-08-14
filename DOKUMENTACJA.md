@@ -53,6 +53,8 @@ Tabela `tasks` zarządza zadaniami operacyjnymi dla aplikacji.
 - `status` TEXT DEFAULT 'OPEN'
 - `priority` TEXT DEFAULT 'MEDIUM'
 - `created_at` TEXT
+Tabela `master_career_profile` zawiera dane profilu użytkownika.
+- Nowe pola: `linkedin_url`, `external_hr_id`, `external_profile_data`.
 
 ## 7. Opis funkcji i modułów (rozszerzenia)
 
@@ -85,6 +87,11 @@ Tabela `tasks` zarządza zadaniami operacyjnymi dla aplikacji.
 ### 7.1 Risk Engine (`risk_scorer.py`)
 Moduł analizujący ofertę pod kątem ryzyka (fake oferty, oszustwa).
 Poziomy ryzyka: Niskie (0-3), Średnie (4-8), Wysokie (9+).
+
+### 7.1.1 Master Career Profile
+- `master_career_profile`: Przechowuje dane profilu użytkownika.
+- Nowe pola: `linkedin_url`, `external_hr_id`, `external_profile_data`.
+- `update_external_profile_data(...)`: Aktualizuje dane integracji zewnętrznych (szczegóły w [integrations_notes.md](integrations_notes.md)).
 
 ### 7.2 Kluczowe funkcje
 - `score_risk(...)`: Analizuje ofertę pod kątem ryzyka.
