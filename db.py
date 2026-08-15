@@ -89,8 +89,6 @@ def init_db():
         analysis_version TEXT,
         created_at TEXT
     )''')
-    c.execute("CREATE INDEX IF NOT EXISTS idx_content_hash ON jobs(content_hash)")
-    c.execute("CREATE INDEX IF NOT EXISTS idx_normalized_url ON jobs(normalized_url)")
     c.execute('''CREATE TABLE IF NOT EXISTS risk_factors (
         job_id INTEGER PRIMARY KEY,
         signal_1 INTEGER DEFAULT 0,
@@ -106,6 +104,49 @@ def init_db():
         risk_level TEXT,
         FOREIGN KEY(job_id) REFERENCES jobs(id)
     )''')
+    c.execute('''CREATE TABLE IF NOT EXISTS content_library (id INTEGER PRIMARY KEY AUTOINCREMENT, content_id TEXT UNIQUE, content_type TEXT, title TEXT, description TEXT, bullets TEXT, keywords TEXT, evidence_id TEXT, evidence_file_path TEXT, quality_score REAL, usage_count INTEGER DEFAULT 0, status TEXT DEFAULT 'APPROVED', created_at TEXT, updated_at TEXT)''')
+    c.execute('''CREATE TABLE IF NOT EXISTS master_career_profile (id INTEGER PRIMARY KEY AUTOINCREMENT, profile_name TEXT, headline TEXT, summary TEXT, target_roles TEXT, skills TEXT, achievements TEXT, projects TEXT, education TEXT, certifications TEXT, languages TEXT, preferences TEXT, created_at TEXT, updated_at TEXT, linkedin_url TEXT, external_hr_id TEXT, external_profile_data TEXT)''')
+    c.execute('''CREATE TABLE IF NOT EXISTS cv_versions (id INTEGER PRIMARY KEY AUTOINCREMENT, cv_id TEXT UNIQUE, job_id INTEGER, profile_id INTEGER, persona TEXT, version_number INTEGER, content_json TEXT, ats_score REAL, readability_score REAL, status TEXT DEFAULT 'DRAFT', created_at TEXT, FOREIGN KEY (job_id) REFERENCES jobs(id), FOREIGN KEY (profile_id) REFERENCES master_career_profile(id))''')
+    c.execute('''CREATE TABLE IF NOT EXISTS personal_brand_posts (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id TEXT UNIQUE, content_id TEXT, post_type TEXT, draft TEXT, tone TEXT, target_audience TEXT, hashtags TEXT, status TEXT DEFAULT 'DRAFT', quality_score REAL, created_at TEXT, updated_at TEXT)''')
+    c.execute('''CREATE TABLE IF NOT EXISTS publication_calendar (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id TEXT, scheduled_date TEXT, channel TEXT, status TEXT DEFAULT 'PLANNED', FOREIGN KEY (post_id) REFERENCES personal_brand_posts(post_id))''')
+    c.execute('''CREATE TABLE IF NOT EXISTS network_contacts (id INTEGER PRIMARY KEY AUTOINCREMENT, contact_id TEXT UNIQUE, name TEXT, company TEXT, role TEXT, email TEXT, linkedin_url TEXT, source TEXT, notes TEXT, priority TEXT DEFAULT 'MEDIUM', created_at TEXT, updated_at TEXT)''')
+    c.execute('''CREATE TABLE IF NOT EXISTS applications (
+        app_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        job_id INTEGER NOT NULL,
+        profile_id INTEGER NOT NULL,
+        status TEXT DEFAULT 'DISCOVERED',
+        applied_at TEXT,
+        cv_version_id INTEGER,
+        notes TEXT,
+        created_at TEXT,
+        updated_at TEXT,
+        FOREIGN KEY (job_id) REFERENCES jobs(id),
+        FOREIGN KEY (profile_id) REFERENCES master_career_profile(id)
+    )''')
+    c.execute('''CREATE TABLE IF NOT EXISTS tasks (
+        task_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        job_id INTEGER NOT NULL,
+        application_id INTEGER NOT NULL,
+        description TEXT,
+        due_date TEXT,
+        status TEXT DEFAULT 'OPEN',
+        priority TEXT DEFAULT 'MEDIUM',
+        created_at TEXT,
+        FOREIGN KEY (job_id) REFERENCES jobs(id),
+        FOREIGN KEY (application_id) REFERENCES applications(app_id)
+    )''')
+    c.execute('''CREATE TABLE IF NOT EXISTS usage_log (id INTEGER PRIMARY KEY AUTOINCREMENT, service TEXT, action TEXT, created_at TEXT)''')
+    
+    c.execute("CREATE INDEX IF NOT EXISTS idx_content_hash ON jobs(content_hash)")
+    c.execute("CREATE INDEX IF NOT EXISTS idx_normalized_url ON jobs(normalized_url)")
+    conn.commit()
+    conn.close()
+
+def log_usage(service: str, action: str):
+    conn = _get_db_connection()
+    c = conn.cursor()
+    c.execute("INSERT INTO usage_log (service, action, created_at) VALUES (?, ?, ?)",
+              (service, action, datetime.now().isoformat()))
     conn.commit()
     conn.close()
 

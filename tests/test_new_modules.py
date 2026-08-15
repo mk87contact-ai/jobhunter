@@ -14,28 +14,29 @@ import personal_brand
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_test_db():
+    from db import init_db
     # Kopiujemy schemat z produkcyjnej bazy (tylko strukturę)
     if os.path.exists(TEST_DB):
         os.remove(TEST_DB)
         
-    src_conn = sqlite3.connect("/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db")
-    dest_conn = sqlite3.connect(TEST_DB)
+    init_db()
+    # Teraz tabela powinna być w test_jobs.db, ale init_db w db.py używa DB_PATH.
+    # Muszę tymczasowo zmienić DB_PATH w db.py na TEST_DB.
+    original_db_path = db.DB_PATH
+    db.DB_PATH = TEST_DB
+    init_db()
     
-    # Kopiujemy schemat
-    for line in src_conn.iterdump():
-        if "INSERT INTO" not in line: # Tylko schemat
-            dest_conn.execute(line)
-            
     # Dodajemy jedną testową ofertę
-    dest_conn.execute('''INSERT INTO jobs (id, title, company, ats_keywords, url) 
+    conn = sqlite3.connect(TEST_DB)
+    conn.execute('''INSERT INTO jobs (id, title, company, ats_keywords, url) 
                          VALUES (1, 'Test Engineer', 'Test Corp', '["Python", "SQL"]', 'http://test.com')''')
     
-    dest_conn.commit()
-    src_conn.close()
-    dest_conn.close()
+    conn.commit()
+    conn.close()
     
     yield
     
+    db.DB_PATH = original_db_path
     if os.path.exists(TEST_DB):
         os.remove(TEST_DB)
 
@@ -65,6 +66,8 @@ def test_content_library_crud():
     assert results[0]["content_id"] == "ACH-001"
 
 def test_cv_generation():
+    from db import init_db
+    init_db()
     # Wymaga job_id=1 z setup_test_db
     cv = cv_factory.generate_cv(job_id=1, persona="TEST")
     assert cv != {}

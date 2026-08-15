@@ -68,16 +68,20 @@ ANALYSIS_SCHEMA = {
                  "ats_keywords", "company_analysis", "key_factors"]
 }
 
-def fallback_analysis(reason=""):
-    return {
+def fallback_analysis(reason="", is_429=False):
+    result = {
         "score": 0,
         "classification": "Poor Fit",
         "confidence": 0,
         "score_reason": f"Błąd analizy: {reason}",
         "ats_keywords": [],
         "company_analysis": {"report": "Brak danych", "confidence": "UNKNOWN"},
-        "key_factors": {"salary": None, "work_model": "", "location": "", "requirements": [], "benefits": []}
+        "key_factors": {"salary": None, "work_model": "", "location": "", "requirements": [], "benefits": []},
+        "is_fallback": True
     }
+    if is_429:
+        result["is_429"] = True
+    return result
 
 def _extract_json(text):
     if not text: return None
@@ -174,6 +178,7 @@ def analyze_job(title, company, description):
                 raise ValueError("Brak JSON w odpowiedzi modelu")
 
             validate(instance=parsed, schema=ANALYSIS_SCHEMA)
+            parsed["is_fallback"] = False
             return parsed
 
         except Exception as e:
