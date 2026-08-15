@@ -76,6 +76,14 @@ SERPAPI_LOCATION = os.getenv("SERPAPI_LOCATION", "Dąbrowa Górnicza, Silesian, 
 SERPAPI_LANGUAGE = os.getenv("SERPAPI_LANGUAGE", "pl")
 SERPAPI_COUNTRY = os.getenv("SERPAPI_COUNTRY", "pl")
 
+# Brevo Configuration
+BREVO_API_KEY = os.getenv("BREVO_API_KEY")
+BREVO_SMTP_SERVER = os.getenv("BREVO_SMTP_SERVER", "smtp-relay.brevo.com")
+BREVO_SMTP_PORT = int(os.getenv("BREVO_SMTP_PORT", "587"))
+BREVO_SMTP_USER = os.getenv("BREVO_SMTP_USER")
+BREVO_SMTP_PASSWORD = os.getenv("BREVO_SMTP_PASSWORD")
+BREVO_FROM_EMAIL = os.getenv("BREVO_FROM_EMAIL", "bot@jobhunter.example.com")
+
 # Pełna lista do filtrowania (istniejąca ALL_KEYWORDS)
 FILTER_KEYWORDS = ALL_KEYWORDS
 
@@ -83,5 +91,10 @@ FILTER_KEYWORDS = ALL_KEYWORDS
 ALL_KEYWORDS = list(dict.fromkeys(BROAD_KEYWORDS + FILTER_KEYWORDS))
 
 # Limit przetwarzanych ofert przy jednym uruchomieniu
-MAX_OFFERS_PER_RUN = int(os.getenv("MAX_OFFERS_PER_RUN", "20"))
-GROQ_RPM_LIMIT = int(os.getenv("GROQ_RPM_LIMIT", "10"))
+MAX_OFFERS_PER_RUN = int(os.getenv("MAX_OFFERS_PER_RUN", "10"))
+GROQ_RPM_LIMIT = int(os.getenv("GROQ_RPM_LIMIT", "7"))
+ADZUNA_MAX_PAGES = int(os.getenv("ADZUNA_MAX_PAGES", "1"))
+AI_CACHE_ENABLED = os.getenv("AI_CACHE_ENABLED", "true").lower() == "true"
+ALERT_THRESHOLD_GROQ_DAILY = int(os.getenv("ALERT_THRESHOLD_GROQ_DAILY", "300"))
+ALERT_THRESHOLD_ADZUNA_DAILY = int(os.getenv("ALERT_THRESHOLD_ADZUNA_DAILY", "30"))
+ALERT_THRESHOLD_SERPAPI_MONTHLY = int(os.getenv("ALERT_THRESHOLD_SERPAPI_MONTHLY", "200"))
