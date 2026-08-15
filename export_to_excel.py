@@ -4,12 +4,15 @@ import json
 import logging
 from datetime import datetime
 
+from pathlib import Path
+
 # Setup logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("export_to_excel")
 
-DB_PATH = "jobs.db"
-EXCEL_PATH = "JobHunter_Dashboard.xlsx"
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "jobs.db"
+EXCEL_PATH = BASE_DIR / "JobHunter_Dashboard.xlsx"
 SHEET_NAME = "Aplikacje i Oferty"
 
 def export_jobs_to_excel():

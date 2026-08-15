@@ -4,12 +4,16 @@ from datetime import datetime, timedelta
 import logging
 import os
 import html
+import sys
+
+from pathlib import Path
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("generate_report_html")
 
-DB_PATH = "/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db"
-OUTPUT_FILE = "raport.html"
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "jobs.db"
+OUTPUT_FILE = BASE_DIR / "raport.html"
 
 # Mapping for industries based on keywords (simplified version)
 INDUSTRY_MAP = {
@@ -79,6 +83,7 @@ def generate_report():
     risk_data = {r["risk_level"]: r["count"] for r in c.fetchall()}
 
     # NEW: Funnel Metrics
+    sys.path.append(str(BASE_DIR))
     from db import compute_funnel_metrics
     funnel_metrics = compute_funnel_metrics()
 

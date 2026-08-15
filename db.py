@@ -7,8 +7,10 @@ from datetime import datetime
 from config import URL_STRIP_PARAMS
 from urllib.parse import urlparse, urlunparse, parse_qs, urlencode
 
+from pathlib import Path
+
 logger = logging.getLogger("jobhunter.db")
-DB_PATH = "/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db"
+DB_PATH = Path(__file__).resolve().parent / "jobs.db"
 
 def _normalize_url(url):
     if not url:
@@ -77,6 +79,23 @@ def init_db():
     )''')
     conn.commit()
     conn.close()
+
+def refresh_job_raw(job_id: int, raw_data: dict) -> bool:
+    """Aktualizuje ofertę zachowując dane AI."""
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    c = conn.cursor()
+    try:
+        c.execute('''UPDATE jobs SET
+            title=?, company=?, url=?, description=?
+            WHERE id=?''',
+            (raw_data.get("title"), raw_data.get("company"), raw_data.get("url"), raw_data.get("description"), job_id))
+        conn.commit()
+        return c.rowcount > 0
+    except Exception as e:
+        logger.error(f"Refresh job raw error: {e}")
+        return False
+    finally:
+        conn.close()
 
 def upsert_risk_factors(job_id: int, risk_dict: dict) -> bool:
     """Zapisuje lub aktualizuje ocenę ryzyka dla oferty."""

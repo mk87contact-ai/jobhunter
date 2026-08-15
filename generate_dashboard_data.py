@@ -3,11 +3,16 @@ import json
 import os
 from datetime import datetime
 
+from pathlib import Path
+import sys
+
 # Ścieżka bazowa
-DB_PATH = "/home/debian/NEW_OpenToWork/NEW_OPENToWork/jobs.db"
-OUTPUT_PATH = "/home/debian/NEW_OpenToWork/NEW_OPENToWork/dashboard_data.json"
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "jobs.db"
+OUTPUT_PATH = BASE_DIR / "dashboard_data.json"
 
 def get_data():
+    sys.path.append(str(BASE_DIR))
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
