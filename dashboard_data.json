@@ -7,15 +7,15 @@
     "funnel": [
         {
             "label": "Oferty pobrane",
-            "value": 109
+            "value": 119
         },
         {
             "label": "Oferty ocenione",
-            "value": 109
+            "value": 119
         },
         {
             "label": "Oferty po filtrze Veto",
-            "value": 85
+            "value": 93
         },
         {
             "label": "Oferty TOP-match",
@@ -25,7 +25,7 @@
     "kpis": [
         {
             "label": "Średni Match Rate",
-            "value": "40.6%",
+            "value": "40.9%",
             "format": "percent"
         },
         {
@@ -35,7 +35,7 @@
         },
         {
             "label": "Wskaźnik Ryzyka",
-            "value": "109",
+            "value": "119",
             "format": "number"
         },
         {
@@ -45,12 +45,12 @@
         },
         {
             "label": "Response Rate",
-            "value": "1.8%",
+            "value": "9.2%",
             "format": "percent"
         },
         {
             "label": "Interview Rate",
-            "value": "0.0%",
+            "value": "36.4%",
             "format": "percent"
         }
     ],

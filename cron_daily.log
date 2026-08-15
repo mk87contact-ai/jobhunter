@@ -227,3 +227,58 @@ INFO:generate_report_html:Raport raport.html wygenerowany.
 Dane dashboardu zapisane w /home/debian/NEW_OpenToWork/NEW_OPENToWork/dashboard_data.json
 [2026-08-14 08:00:11] Brak zmian do zatwierdzenia w Git.
 [2026-08-14 08:00:11] === KONIEC RUN DAILY (Czas trwania: 10s) ===
+[2026-08-15 20:00:01] === START RUN DAILY ===
+[2026-08-15 20:00:01] Uruchamianie main.py...
+2026-08-15 20:00:01,915 INFO === JobHunter v1.6 (Production) start ===
+2026-08-15 20:00:17,975 INFO [Adzuna] surowo 50 ofert (API) → 47 po filtrze
+2026-08-15 20:00:17,975 INFO Adzuna: 47 ofert.
+2026-08-15 20:00:19,190 INFO [RemoteOK] surowo 101 ofert (API) → 3 po filtrze
+2026-08-15 20:00:19,191 INFO RemoteOK: 3 ofert.
+2026-08-15 20:00:19,447 INFO [Remotive] surowo 16 ofert (API) → 4 po filtrze
+2026-08-15 20:00:19,447 INFO Remotive: 4 ofert.
+2026-08-15 20:00:19,448 INFO [RockAndWorkLocal] Rozpoczynam wyszukiwanie: Dąbrowa Górnicza, zasięg: ['śląskie', 'małopolskie', 'opolskie', 'świętokrzyskie']
+2026-08-15 20:00:19,448 INFO [RockAndWorkLocal] Znaleziono 0 ofert (moduł w fazie wdrożenia struktury)
+2026-08-15 20:00:19,448 INFO RockAndWorkLocal: 0 ofert.
+2026-08-15 20:00:19,448 INFO SerpApi pominięta (wyłączona lub brak klucza).
+2026-08-15 20:00:19,448 INFO SerpApi: 0 ofert.
+2026-08-15 20:00:19,448 INFO Pobrano 54 ofert, start analizy...
+2026-08-15 20:00:19,448 INFO Przetwarzam 20 z 54 ofert (limit=20, kolejność losowa)
+2026-08-15 20:00:19,448 INFO Przetwarzam 20 z 54 ofert (posortowano wg priorytetu)
+2026-08-15 20:00:19,450 INFO [Dedup] oferta Product Manager ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:19,452 INFO [Dedup] oferta IT Product Manager z j niemieckim - Customer Technology B2B ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:19,453 INFO [Dedup] oferta Product Designer B2B SaaS ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:19,455 INFO [Dedup] oferta Account Manager @ D-R-O ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:19,456 INFO [Dedup] oferta Specjalista ds logistyki i transportu (chłodnie) @ SALES HR ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:19,459 INFO [Dedup] oferta Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ ma status new – analizowano AI
+2026-08-15 20:00:20,092 INFO ✅ Senior ABAP Developer z j angielskim - Forecasting... → Poor Fit (20/100, pewność 20%)
+2026-08-15 20:00:20,122 INFO [Dedup] oferta Kierownik sprzedaży / Sales Manager @ Soloplan Polska ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:20,123 INFO [Dedup] oferta Vendor Management Analyst B2B – Kraków | Praca hybrydowa ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:20,125 INFO [Dedup] oferta Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B ma status new – analizowano AI
+2026-08-15 20:00:26,102 INFO ✅ Senior Data Engineer z jniemieckim lub angielskim ... → Weak Fit (30/100, pewność 40%)
+2026-08-15 20:00:26,147 INFO [Dedup] oferta Specjalista / Specjalistka ds. transportu i logistyki ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:26,149 INFO [Dedup] oferta Business Development Manager TSL @ HR WISE Sp. z o.o. ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:31,450 INFO [Dedup] oferta Fleet Operations Project Manager ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:37,450 INFO [Dedup] oferta Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:43,453 INFO [Dedup] oferta Contract Manager ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:49,450 INFO [Dedup] oferta Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B ma status duplicate – pominięto (duplikat)
+2026-08-15 20:00:55,451 INFO [Dedup] oferta Dyrektor logistyki (K/M) @ Audit HR ma status duplicate – pominięto (duplikat)
+2026-08-15 20:01:01,451 INFO [Dedup] oferta Brand Protection & Marketplace Compliance Analyst ma status new – analizowano AI
+2026-08-15 20:01:02,110 INFO ✅ Brand Protection & Marketplace Compliance Analyst... → Weak Fit (30/100, pewność 40%)
+2026-08-15 20:01:07,451 INFO [Dedup] oferta Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ ma status duplicate – pominięto (duplikat)
+2026-08-15 20:01:13,455 INFO [Dedup] oferta Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ ma status duplicate – pominięto (duplikat)
+2026-08-15 20:01:19,454 INFO [Dedup] oferta Data Engineer B2B ma status duplicate – pominięto (duplikat)
+2026-08-15 20:01:19,455 INFO Podsumowanie: 17 pominiętych, 0 zaktualizowanych, 3 przeanalizowanych.
+2026-08-15 20:01:19,455 INFO === Zakończono: S:0 G:0 W:2 P:1 Bł:0 ===
+
+--- TOP 3 ---
+Weak Fit | Brand Protection & Marketplace Compliance Analyst @ MultiplyMii – 30/100
+Weak Fit | Senior Data Engineer z jniemieckim lub angielskim - Data Engineering Science B2B @ dmTECH Polska – 30/100
+Poor Fit | Senior ABAP Developer z j angielskim - Forecasting & Replenishment B2B ​ @ dmTECH Polska – 20/100
+[2026-08-15 20:01:19] Uruchamianie export_to_excel.py...
+INFO:export_to_excel:Eksport zakończony: dopisano 10 ofert, pominięto 109 duplikatów.
+[2026-08-15 20:01:19] Uruchamianie generate_report_html.py...
+INFO:generate_report_html:Raport /home/debian/NEW_OpenToWork/NEW_OPENToWork/raport.html wygenerowany.
+[2026-08-15 20:01:20] Uruchamianie generate_dashboard_data.py...
+Dane dashboardu zapisane w /home/debian/NEW_OpenToWork/NEW_OPENToWork/dashboard_data.json
+[2026-08-15 20:01:20] Uruchamianie monitor.check_limits...
+[2026-08-15 20:01:20] Zaktualizowano manifest wykonania: /home/debian/NEW_OpenToWork/NEW_OPENToWork/.run_status
