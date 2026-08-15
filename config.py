@@ -57,10 +57,6 @@ URL_STRIP_PARAMS = os.getenv("URL_STRIP_PARAMS",
 ANALYSIS_VERSION = "1.7-groq"
 FREE_TIER_ONLY = os.getenv("FREE_TIER_ONLY", "true").lower() == "true"
 
-# Limit przetwarzanych ofert przy jednym uruchomieniu
-MAX_OFFERS_PER_RUN = int(os.getenv("MAX_OFFERS_PER_RUN", "20"))
-GROQ_RPM_LIMIT = int(os.getenv("GROQ_RPM_LIMIT", "10"))
-
 # Konfiguracja lokalna (RockAndWorkLocal)
 HOME_LOCATION = "41-300 Dąbrowa Górnicza, ul. Krasińskiego"
 PRIMARY_CITY = "Dąbrowa Górnicza"
@@ -72,8 +68,20 @@ ROCK_AND_WORK_KEYWORDS = ["zlecenie", "usługi", "transport", "logistyka", "mont
 # Podział słów kluczowych na szerokie (do zapytań API) i filtrujące
 BROAD_KEYWORDS = ["sprzedaż", "manager", "medyczny", "B2B", "logistyka", "ratownictwo"] + ROCK_AND_WORK_KEYWORDS
 
+# Konfiguracja SerpApi
+SERPAPI_ENABLED = os.getenv("SERPAPI_ENABLED", "false").lower() == "true"
+SERPAPI_API_KEY = os.getenv("SERPAPI_API_KEY")
+SERPAPI_SEARCH_QUERY = os.getenv("SERPAPI_SEARCH_QUERY", " ".join(BROAD_KEYWORDS))
+SERPAPI_LOCATION = os.getenv("SERPAPI_LOCATION", "Dąbrowa Górnicza, Silesian, Poland")
+SERPAPI_LANGUAGE = os.getenv("SERPAPI_LANGUAGE", "pl")
+SERPAPI_COUNTRY = os.getenv("SERPAPI_COUNTRY", "pl")
+
 # Pełna lista do filtrowania (istniejąca ALL_KEYWORDS)
 FILTER_KEYWORDS = ALL_KEYWORDS
 
 # Połączenie bez duplikatów
 ALL_KEYWORDS = list(dict.fromkeys(BROAD_KEYWORDS + FILTER_KEYWORDS))
+
+# Limit przetwarzanych ofert przy jednym uruchomieniu
+MAX_OFFERS_PER_RUN = int(os.getenv("MAX_OFFERS_PER_RUN", "20"))
+GROQ_RPM_LIMIT = int(os.getenv("GROQ_RPM_LIMIT", "10"))

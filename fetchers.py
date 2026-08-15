@@ -1,7 +1,10 @@
 import requests
 from requests.adapters import HTTPAdapter, Retry
 from datetime import date, datetime, timezone
-from config import ADZUNA_APP_ID, ADZUNA_APP_KEY, ADZUNA_CATEGORY, ADZUNA_COUNTRY, MAX_ADZUNA_QUERY_WORDS, MY_LOCATION, ALL_KEYWORDS, BROAD_KEYWORDS, EXCLUDED_LOCATIONS, PRIMARY_CITY, MOBILE_VOIVODESHIPS_SCOPE, ROCK_AND_WORK_KEYWORDS
+import config
+from config import (
+    ADZUNA_APP_ID, ADZUNA_APP_KEY, ADZUNA_CATEGORY, ADZUNA_COUNTRY, MAX_ADZUNA_QUERY_WORDS, MY_LOCATION, ALL_KEYWORDS, BROAD_KEYWORDS, EXCLUDED_LOCATIONS, PRIMARY_CITY, MOBILE_VOIVODESHIPS_SCOPE, ROCK_AND_WORK_KEYWORDS
+)
 import logging
 import time
 
@@ -15,13 +18,13 @@ def fetch_rock_and_work_local():
     Obecnie implementacja typu 'stub' (szkielet) dla weryfikacji.
     """
     logger.info(f"[RockAndWorkLocal] Rozpoczynam wyszukiwanie: {PRIMARY_CITY}, zasięg: {MOBILE_VOIVODESHIPS_SCOPE}")
-    
+
     # Symulacja pobrania danych lokalnych
     results = []
-    
-    # W przyszłości: integracja z lokalnymi tablicami ogłoszeń, OLX (API/scraping), 
+
+    # W przyszłości: integracja z lokalnymi tablicami ogłoszeń, OLX (API/scraping),
     # portalami zleceniowymi typu Useme, itp.
-    
+
     logger.info(f"[RockAndWorkLocal] Znaleziono 0 ofert (moduł w fazie wdrożenia struktury)")
     return results
 
@@ -75,7 +78,7 @@ def fetch_adzuna(pages=1):
     if not ADZUNA_APP_ID or not ADZUNA_APP_KEY:
         logger.warning("Adzuna pominięta – brak kluczy.")
         return []
-    
+
     query_parts = []
     for kw in BROAD_KEYWORDS:
         if ' ' in kw:
@@ -83,7 +86,7 @@ def fetch_adzuna(pages=1):
         else:
             query_parts.append(kw)
     what_or = " ".join(query_parts)
-    
+
     results = []
     for page in range(1, pages+1):
         params = {
@@ -115,12 +118,12 @@ def fetch_adzuna(pages=1):
         except Exception as e:
             logger.error(f"Adzuna request error: {e}")
             break
-        
+
         results_data = data.get("results")
         if not isinstance(results_data, list):
             logger.warning("Adzuna response missing 'results' list.")
             continue
-            
+
         raw_count = len(results_data)
         page_results = []
         for item in results_data:
@@ -133,13 +136,13 @@ def fetch_adzuna(pages=1):
                 continue
             if not _matches_keywords(title, desc):
                 continue
-            
+
             loc_data = item.get("location")
             if isinstance(loc_data, dict):
                 loc = loc_data.get("display_name", MY_LOCATION)
             else:
                 loc = str(loc_data) if loc_data else MY_LOCATION
-                
+
             if _location_excluded(loc):
                 continue
             page_results.append({
@@ -243,13 +246,64 @@ def fetch_remotive():
     logger.info(f"[Remotive] surowo {raw_count} ofert (API) → {len(results)} po filtrze")
     return results
 
+def fetch_serpapi():
+    if not config.SERPAPI_ENABLED or not config.SERPAPI_API_KEY:
+        logger.info("SerpApi pominięta (wyłączona lub brak klucza).")
+        return []
+
+    try:
+        from serpapi import Client
+        client = Client(api_key=config.SERPAPI_API_KEY)
+        params = {
+            "engine": "google_jobs",
+            "q": config.SERPAPI_SEARCH_QUERY,
+            "location": config.SERPAPI_LOCATION,
+            "hl": config.SERPAPI_LANGUAGE,
+            "gl": config.SERPAPI_COUNTRY,
+            "no_cache": False
+        }
+        results = client.search(params)
+        data = results.as_dict()
+
+        if "error" in data:
+            logger.error(f"SerpApi error: {data['error']}")
+            return []
+
+        jobs = data.get("jobs_results", [])
+        formatted_jobs = []
+        for job in jobs:
+            title = job.get("title")
+            desc = job.get("description", "")
+            if not title: continue
+
+            # Basic validation
+            if not _matches_keywords(title, desc):
+                continue
+
+            formatted_jobs.append({
+                "source": "serpapi",
+                "title": title,
+                "company": job.get("company_name", "Nieznana"),
+                "location": job.get("location", config.SERPAPI_LOCATION),
+                "description": desc,
+                "url": job.get("job_id", ""), # As per instructions: if no secure URL, keep job_id
+                "date_added": job.get("detected_extensions", {}).get("posted_at", TODAY)
+            })
+
+        logger.info(f"[SerpApi] znaleziono {len(jobs)} ofert, {len(formatted_jobs)} po filtrze")
+        return formatted_jobs
+    except Exception as e:
+        logger.error(f"SerpApi unexpected error: {e}")
+        return []
+
 def fetch_all():
     all_jobs = []
     for name, fn in (
         ("Adzuna", fetch_adzuna),
         ("RemoteOK", fetch_remoteok),
         ("Remotive", fetch_remotive),
-        ("RockAndWorkLocal", fetch_rock_and_work_local)
+        ("RockAndWorkLocal", fetch_rock_and_work_local),
+        ("SerpApi", fetch_serpapi)
     ):
         try:
             jobs = fn()
