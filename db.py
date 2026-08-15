@@ -34,6 +34,15 @@ def _compute_hash(title, company, location, description):
     text = unicodedata.normalize("NFKC", text).lower().strip()
     return hashlib.md5(text.encode()).hexdigest()
 
+def _compute_cache_key(title, company, location, description):
+    # Wymagane: normalized_title, normalized_company, normalized_location, hash z 1500 znaków
+    # Użyję _normalize_url dla url, ale dla pozostałych pól - prosta normalizacja
+    def norm(text):
+        return unicodedata.normalize("NFKC", text).lower().strip()
+    
+    text = f"{norm(title)}|{norm(company)}|{norm(location)}|{hashlib.md5(norm(description[:1500]).encode()).hexdigest()}"
+    return hashlib.md5(text.encode()).hexdigest()
+
 def init_db():
     conn = _get_db_connection()
     c = conn.cursor()
@@ -67,6 +76,19 @@ def init_db():
         next_action TEXT,
         next_action_date TEXT
     )''')
+    c.execute('''CREATE TABLE IF NOT EXISTS ai_cache (
+        cache_key TEXT PRIMARY KEY,
+        score INTEGER,
+        classification TEXT,
+        confidence INTEGER,
+        score_reason TEXT,
+        ats_keywords TEXT,
+        company_report TEXT,
+        company_confidence TEXT,
+        key_factors TEXT,
+        analysis_version TEXT,
+        created_at TEXT
+    )''')
     c.execute("CREATE INDEX IF NOT EXISTS idx_content_hash ON jobs(content_hash)")
     c.execute("CREATE INDEX IF NOT EXISTS idx_normalized_url ON jobs(normalized_url)")
     c.execute('''CREATE TABLE IF NOT EXISTS risk_factors (
@@ -86,6 +108,37 @@ def init_db():
     )''')
     conn.commit()
     conn.close()
+
+def get_ai_cache(cache_key: str) -> dict | None:
+    conn = _get_db_connection(row_factory=True)
+    c = conn.cursor()
+    c.execute("SELECT * FROM ai_cache WHERE cache_key=?", (cache_key,))
+    row = c.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+def set_ai_cache(cache_key: str, analysis: dict) -> bool:
+    conn = _get_db_connection()
+    c = conn.cursor()
+    try:
+        c.execute('''INSERT OR REPLACE INTO ai_cache
+            (cache_key, score, classification, confidence, score_reason, ats_keywords, 
+             company_report, company_confidence, key_factors, analysis_version, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
+            (cache_key, analysis.get("score"), analysis.get("classification"), 
+             analysis.get("confidence"), analysis.get("score_reason"), 
+             json.dumps(analysis.get("ats_keywords", []), ensure_ascii=False),
+             analysis.get("company_analysis", {}).get("report", ""),
+             analysis.get("company_analysis", {}).get("confidence", "UNKNOWN"),
+             json.dumps(analysis.get("key_factors", {}), ensure_ascii=False),
+             analysis.get("analysis_version", "1.7"), datetime.now().isoformat()))
+        conn.commit()
+        return True
+    except Exception as e:
+        logger.error(f"Set ai cache error: {e}")
+        return False
+    finally:
+        conn.close()
 
 def refresh_job_raw(job_id: int, raw_data: dict) -> bool:
     """Aktualizuje ofertę zachowując dane AI."""

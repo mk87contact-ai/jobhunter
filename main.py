@@ -156,6 +156,19 @@ def main():
         f"(limit={MAX_OFFERS_PER_RUN}, kolejność losowa)"
     )
 
+    # --- Sortowanie ofert ---
+    # Priorytet: CRITICAL(4) > HIGH(3) > MEDIUM(2) > LOW(1)
+    # Priority map:
+    prio_map = {'CRITICAL': 4, 'HIGH': 3, 'MEDIUM': 2, 'LOW': 1}
+    # Sortowanie: 1. Priority desc, 2. Score desc, 3. Created_at desc
+    jobs_to_process.sort(
+        key=lambda j: (prio_map.get(j.get('priority', 'MEDIUM'), 2), 
+                       j.get('score', 0) or 0, 
+                       j.get('created_at', '')),
+        reverse=True
+    )
+    logger.info(f"Przetwarzam {len(jobs_to_process)} z {len(all_jobs)} ofert (posortowano wg priorytetu)")
+
     # --- Token bucket throttling ---
     bucket = TokenBucket(GEMINI_RPM_LIMIT)
 
@@ -163,7 +176,10 @@ def main():
     duplicates_skipped = 0
     updated_without_ai = 0
     new_analyzed = 0
+    cache_hits = 0
     consecutive_db_errors = 0
+
+    from db import get_ai_cache, set_ai_cache, _compute_cache_key
 
     for job in jobs_to_process:
         # Throttling przed każdą analizą
@@ -182,8 +198,6 @@ def main():
         if status == "updated":
             updated_without_ai += 1
             logger.info(f"[Dedup] oferta {job['title']} ma status updated – zaktualizowano bez AI")
-            # Prosta aktualizacja bez AI – zachowujemy dotychczasowe dane, odświeżamy tylko niezbędne
-            # Wymaga funkcji w db.py lub użycia upsert
             from db import upsert_job
             if upsert_job(job_id, job):
                 record = get_job(job_id)
@@ -192,9 +206,27 @@ def main():
             continue
             
         new_analyzed += 1
-        logger.info(f"[Dedup] oferta {job['title']} ma status new – analizowano AI")
-
-        analysis = analyze_job(job["title"], job["company"], job["description"])
+        
+        # --- Cache AI ---
+        cache_key = _compute_cache_key(job["title"], job["company"], job["location"], job["description"])
+        cached_analysis = get_ai_cache(cache_key)
+        
+        use_cache = False
+        if cached_analysis:
+            # Sprawdź świeżość (7 dni)
+            created_at = datetime.fromisoformat(cached_analysis['created_at'])
+            if (datetime.now() - created_at).days < 7:
+                use_cache = True
+                analysis = cached_analysis
+                cache_hits += 1
+                logger.info(f"[Cache] Hit dla: {job['title']}")
+        
+        if not use_cache:
+            logger.info(f"[Dedup] oferta {job['title']} ma status new – analizowano AI")
+            analysis = analyze_job(job["title"], job["company"], job["description"])
+            if analysis:
+                set_ai_cache(cache_key, analysis)
+        
         if analysis is None:
             errors += 1
             logger.warning(f"Brak analizy dla: {job['title']}")
