@@ -4,3 +4,16 @@ __pycache__/
 .pytest_cache/
 *.pyc
 archiwum/
+jobs.db
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+**pycache**/
+*.log
+cron_daily.log
+system.log
+backup/
+tmp/
+temp/
+applications/*/
