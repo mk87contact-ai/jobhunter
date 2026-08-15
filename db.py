@@ -12,6 +12,13 @@ from pathlib import Path
 logger = logging.getLogger("jobhunter.db")
 DB_PATH = Path(__file__).resolve().parent / "jobs.db"
 
+def _get_db_connection(row_factory=False):
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn.execute("PRAGMA foreign_keys = ON;")
+    if row_factory:
+        conn.row_factory = sqlite3.Row
+    return conn
+
 def _normalize_url(url):
     if not url:
         return ""
@@ -28,7 +35,7 @@ def _compute_hash(title, company, location, description):
     return hashlib.md5(text.encode()).hexdigest()
 
 def init_db():
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     c.execute("PRAGMA journal_mode=WAL;")
     c.execute("PRAGMA synchronous=NORMAL;")
@@ -82,7 +89,7 @@ def init_db():
 
 def refresh_job_raw(job_id: int, raw_data: dict) -> bool:
     """Aktualizuje ofertę zachowując dane AI."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     try:
         c.execute('''UPDATE jobs SET
@@ -99,7 +106,7 @@ def refresh_job_raw(job_id: int, raw_data: dict) -> bool:
 
 def upsert_risk_factors(job_id: int, risk_dict: dict) -> bool:
     """Zapisuje lub aktualizuje ocenę ryzyka dla oferty."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     signals = risk_dict.get("signals", [0]*9)
     if len(signals) != 9 or not all(s in [0, 1] for s in signals):
@@ -128,8 +135,7 @@ def upsert_risk_factors(job_id: int, risk_dict: dict) -> bool:
 
 def get_job(job_id: int) -> dict:
     """Pobiera jeden rekord z jobs po kluczu głównym."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     c = conn.cursor()
     c.execute("SELECT * FROM jobs WHERE id=?", (job_id,))
     row = c.fetchone()
@@ -138,8 +144,7 @@ def get_job(job_id: int) -> dict:
 
 def get_all_jobs() -> list[dict]:
     """Pobiera wszystkie rekordy z jobs."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     c = conn.cursor()
     c.execute("SELECT * FROM jobs")
     rows = [dict(r) for r in c.fetchall()]
@@ -149,7 +154,7 @@ def get_all_jobs() -> list[dict]:
 def check_status(url, title, company, location, description):
     norm_url = _normalize_url(url)
     new_hash = _compute_hash(title, company, location, description)
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     c.execute(
         "SELECT id, content_hash FROM jobs WHERE normalized_url=? OR content_hash=?",
@@ -165,7 +170,7 @@ def check_status(url, title, company, location, description):
     return "duplicate", None
 
 def insert_job(job):
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     try:
         normalized = _normalize_url(job.get("url"))
@@ -214,7 +219,7 @@ def insert_job(job):
         conn.close()
 
 def upsert_job(job_id, job):
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     try:
         normalized = _normalize_url(job.get("url"))
@@ -252,8 +257,7 @@ def upsert_job(job_id, job):
         conn.close()
 
 def get_new_jobs(limit=5):
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     c = conn.cursor()
     c.execute("SELECT * FROM jobs ORDER BY created_at DESC LIMIT ?", (limit,))
     rows = [dict(r) for r in c.fetchall()]
@@ -262,7 +266,7 @@ def get_new_jobs(limit=5):
 
 def execute_query(query: str, params: tuple = ()) -> bool:
     """Wykonuje dowolne zapytanie SQL."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     try:
         c = conn.cursor()
         c.execute(query, params)
@@ -276,8 +280,7 @@ def execute_query(query: str, params: tuple = ()) -> bool:
 
 def fetch_all(query: str, params: tuple = ()) -> list[dict]:
     """Pobiera wszystkie rekordy dla zapytania."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     try:
         c = conn.cursor()
         c.execute(query, params)
@@ -291,8 +294,7 @@ def fetch_all(query: str, params: tuple = ()) -> list[dict]:
 
 def fetch_one(query: str, params: tuple = ()) -> dict | None:
     """Pobiera jeden rekord dla zapytania."""
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     try:
         c = conn.cursor()
         c.execute(query, params)
@@ -305,7 +307,7 @@ def fetch_one(query: str, params: tuple = ()) -> dict | None:
         conn.close()
 
 def insert_application(job_id: int, profile_id: int = 1, status: str = 'DISCOVERED') -> int:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     created_at = datetime.now().isoformat()
     try:
@@ -322,8 +324,7 @@ def insert_application(job_id: int, profile_id: int = 1, status: str = 'DISCOVER
         conn.close()
 
 def list_applications(status: str = None) -> list[dict]:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     try:
         c = conn.cursor()
         if status:
@@ -339,7 +340,7 @@ def list_applications(status: str = None) -> list[dict]:
         conn.close()
 
 def insert_task(job_id: int, application_id: int, description: str, due_date: str, priority: str = 'MEDIUM') -> int:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     created_at = datetime.now().isoformat()
     try:
@@ -356,8 +357,7 @@ def insert_task(job_id: int, application_id: int, description: str, due_date: st
         conn.close()
 
 def list_open_tasks() -> list[dict]:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     try:
         c = conn.cursor()
         c.execute("SELECT * FROM tasks WHERE status = 'OPEN'")
@@ -370,7 +370,7 @@ def list_open_tasks() -> list[dict]:
         conn.close()
 
 def complete_task(task_id: int) -> bool:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     try:
         c.execute("UPDATE tasks SET status = 'DONE' WHERE task_id = ?", (task_id,))
@@ -383,7 +383,7 @@ def complete_task(task_id: int) -> bool:
         conn.close()
 
 def update_external_profile_data(profile_id, linkedin_url=None, external_hr_id=None, extra_data=None) -> bool:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    conn = _get_db_connection()
     c = conn.cursor()
     try:
         c.execute('''UPDATE master_career_profile 
@@ -402,8 +402,7 @@ def update_external_profile_data(profile_id, linkedin_url=None, external_hr_id=N
         conn.close()
 
 def compute_funnel_metrics() -> dict:
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
+    conn = _get_db_connection(row_factory=True)
     try:
         c = conn.cursor()
         # total_jobs
