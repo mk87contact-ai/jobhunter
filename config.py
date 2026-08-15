@@ -58,8 +58,8 @@ ANALYSIS_VERSION = "1.7-groq"
 FREE_TIER_ONLY = os.getenv("FREE_TIER_ONLY", "true").lower() == "true"
 
 # Konfiguracja lokalna (RockAndWorkLocal)
-HOME_LOCATION = "41-300 Dąbrowa Górnicza, ul. Krasińskiego"
-PRIMARY_CITY = "Dąbrowa Górnicza"
+HOME_LOCATION = "[LOCATION_REMOVED]"
+PRIMARY_CITY = "[LOCATION_REMOVED]"
 PRIMARY_VOIVODESHIP = "śląskie"
 MOBILE_VOIVODESHIPS_SCOPE = ["śląskie", "małopolskie", "opolskie", "świętokrzyskie"]
 MAX_RADIUS_KM = 100
@@ -72,7 +72,7 @@ BROAD_KEYWORDS = ["sprzedaż", "manager", "medyczny", "B2B", "logistyka", "ratow
 SERPAPI_ENABLED = os.getenv("SERPAPI_ENABLED", "false").lower() == "true"
 SERPAPI_API_KEY = os.getenv("SERPAPI_API_KEY")
 SERPAPI_SEARCH_QUERY = os.getenv("SERPAPI_SEARCH_QUERY", " ".join(BROAD_KEYWORDS))
-SERPAPI_LOCATION = os.getenv("SERPAPI_LOCATION", "Dąbrowa Górnicza, Silesian, Poland")
+SERPAPI_LOCATION = os.getenv("SERPAPI_LOCATION", "[LOCATION_REMOVED], Silesian, Poland")
 SERPAPI_LANGUAGE = os.getenv("SERPAPI_LANGUAGE", "pl")
 SERPAPI_COUNTRY = os.getenv("SERPAPI_COUNTRY", "pl")
 

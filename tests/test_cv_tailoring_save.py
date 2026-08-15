@@ -11,7 +11,9 @@ def mock_dependencies():
         
         mock_gen_cv.return_value = "# CV Content"
         mock_gen_cl.return_value = "Cover Letter Content"
-        mock_save.side_effect = ["/path/to/cv.md", "/path/to/cl.md"]
+        # application_folders.save_document zwraca ścieżkę (str)
+        mock_save.side_effect = ["/app/applications/1_100/CV/tailored_cv.md", 
+                                 "/app/applications/1_100/CoverLetters/cover_letter.md"]
         
         mock_match.return_value = [
             {"requirement": "Skills A", "confidence": "SILNY"},
@@ -25,9 +27,11 @@ def test_save_tailored_documents(mock_dependencies):
     
     paths = save_tailored_documents(1, 100, 1)
     
-    assert paths["cv"] == "/path/to/cv.md"
-    assert paths["cover_letter"] == "/path/to/cl.md"
+    assert paths["cv"] == "/app/applications/1_100/CV/tailored_cv.md"
+    assert paths["cover_letter"] == "/app/applications/1_100/CoverLetters/cover_letter.md"
     assert mock_save.call_count == 2
+    mock_save.assert_any_call(100, "CV", "tailored_cv.md", b"# CV Content")
+    mock_save.assert_any_call(100, "CoverLetter", "cover_letter.md", b"Cover Letter Content")
 
 def test_generate_gap_report(mock_dependencies):
     _, _, _, _ = mock_dependencies

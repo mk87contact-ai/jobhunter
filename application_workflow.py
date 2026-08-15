@@ -5,6 +5,7 @@ from pathlib import Path
 import db
 import application_folders
 import notifications
+import cv_tailoring
 
 def update_application_status(application_id: int, new_status: str) -> dict:
     # 1. Pobierz job_id
@@ -27,12 +28,12 @@ def update_application_status(application_id: int, new_status: str) -> dict:
 
     # 4. Obsługa statusów
     if new_status == "APPLICATION_SENT":
-        # Zapis CV - zakładam, że istnieje funkcja w aplikacji do pobrania CV lub plik
-        # Instructions say: "jeśli istnieje wersja CV w bazie" - sprawdźmy CV w folderze?
-        # A może w bazie? Nie widzę pola CV w bazie jobs/applications.
-        # "zapisz aktualne CV do folderu CV/ (jeśli istnieje wersja CV w bazie)"
-        # Jeśli CV nie ma w bazie, może pominąć?
-        
+        # Pobierz profile_id (dla uproszczenia bierzemy pierwszy dopasowany)
+        cv_version = db.fetch_one("SELECT profile_id FROM cv_versions WHERE job_id=?", (job_id,))
+        if cv_version:
+            profile_id = cv_version["profile_id"]
+            cv_tailoring.save_tailored_documents(job_id, application_id, profile_id)
+            
         # Follow-up
         notifications.send_followup_reminder(application_id)
         

@@ -17,3 +17,28 @@ backup/
 tmp/
 temp/
 applications/*/
+
+# Logi, bazy, cache, backupy
+system.log
+cron_daily.log
+*.db
+*.db-*
+.pytest_cache/
+__pycache__/
+*.pyc
+backup/
+backups/
+archiwum/
+*.bak
+*.tmp
+tmp/
+temp/
+applications/*/
+.env
+.env.*
+
+# Additional sensitive/temporary files
+*.txt
+*.bak
+*.tmp
+.run_status

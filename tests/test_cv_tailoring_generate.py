@@ -14,7 +14,7 @@ def mock_db():
             "description": "Must have B2B experience."
         }
         mock_fetch_one.return_value = {
-            "profile_name": "Michał Kosiński",
+            "profile_name": "Jan Kowalski",
             "headline": "Senior Product Manager",
             "summary": "Experienced PM.",
             "achievements": "10 years.",
@@ -30,7 +30,7 @@ def mock_db():
 
 def test_generate_tailored_cv(mock_db):
     cv = generate_tailored_cv(1, 1)
-    assert "# Michał Kosiński" in cv
+    assert "# Jan Kowalski" in cv
     assert "## Senior Product Manager" in cv
     assert "B2B" in cv
 

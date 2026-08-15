@@ -66,6 +66,15 @@ if [ $DASHBOARD_STATUS -ne 0 ]; then
     exit 1
 fi
 
+log "Uruchamianie monitor.check_limits..."
+"$VENV_PYTHON" -c "from monitor import check_limits; check_limits()" >> "$LOG_FILE" 2>&1
+MONITOR_STATUS=$?
+
+if [ $MONITOR_STATUS -ne 0 ]; then
+    log "ERROR: monitor.check_limits zakończył się błędem (kod: $MONITOR_STATUS)."
+    # Nie przerywamy krytycznie, tylko logujemy
+fi
+
 # Tworzenie manifestu wykonania (run_status)
 RUN_STATUS_FILE="$PROJECT_DIR/.run_status"
 cat <<EOF > "$RUN_STATUS_FILE"

@@ -50,12 +50,24 @@ def test_update_application_status_success(setup_db, setup_apps_dir):
                 meta = json.load(f)
                 assert meta["status"] == "SCREENING"
 
+
 @patch("notifications.send_followup_reminder")
-def test_update_application_sent(mock_reminder, setup_db, setup_apps_dir):
+@patch("cv_tailoring.save_tailored_documents")
+def test_update_application_sent_calls_tailoring(mock_tailoring, mock_reminder, setup_db, setup_apps_dir):
     with patch("db.DB_PATH", setup_db):
         with patch("application_folders.APPS_DIR", setup_apps_dir):
+            # Dodaj wymagane dane do bazy dla tailoring
+            conn = sqlite3.connect(setup_db)
+            conn.execute("CREATE TABLE IF NOT EXISTS cv_versions (job_id INTEGER, profile_id INTEGER)")
+            conn.execute("INSERT INTO cv_versions VALUES (1, 100)")
+            conn.commit()
+            conn.close()
+            
             application_workflow.update_application_status(1, "APPLICATION_SENT")
+            
+            mock_tailoring.assert_called_once_with(1, 1, 100)
             mock_reminder.assert_called_once_with(1)
+
 
 def test_update_screening_creates_interview_prep(setup_db, setup_apps_dir):
     with patch("db.DB_PATH", setup_db):

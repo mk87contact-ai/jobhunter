@@ -1,36 +1,23 @@
-# JobHunter
+# JobHunter CRM 2.0
 
-Automatyczny system analizy ofert pracy wykorzystujący AI (Groq) oraz API Adzuna.
+JobHunter to zestaw narzędzi do automatyzacji poszukiwania pracy, analizy ofert oraz budowania marki osobistej.
 
-## Instalacja
+## Główne funkcje
+- Automatyczne pobieranie ofert z wielu źródeł (Adzuna, RemoteOK, Remotive).
+- Analiza dopasowania ofert przy użyciu AI.
+- Śledzenie aplikacji i zadań.
+- Generowanie spersonalizowanych CV i listów motywacyjnych.
 
-1. Utwórz wirtualne środowisko:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-2. Zainstaluj zależności:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Instalacja i uruchomienie
+1. Sklonuj repozytorium.
+2. Utwórz środowisko wirtualne: `python3 -m venv venv`
+3. Aktywuj środowisko: `source venv/bin/activate`
+4. Zainstaluj zależności: `pip install -r requirements.txt`
+5. Skopiuj `.env.example` do `.env` i uzupełnij wymagane klucze API.
+6. Uruchom dzienny cykl: `./run_daily.sh`
 
-## Konfiguracja
+## Uwaga dot. bezpieczeństwa
+**NIGDY** nie commituj pliku `.env` ani plików z bazami danych zawierającymi realne dane.
 
-Stwórz plik `.env` na podstawie `.env.example` i uzupełnij wymagane zmienne:
-- `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`
-- `GROQ_API_KEY`, `GROQ_MODEL`
-- `MY_LOCATION`, `AI_PROVIDER=groq`
-
-## Uruchomienie
-
-- Analiza ofert: `python3 main.py`
-- Generowanie raportu: `python3 report.py --days 1`
-
-## Personalizacja CV
-
-Skoroszyt `Personalizacja_CV.xlsx` zawiera:
-- **Baza_Ofert**: Lista analizowanych ofert.
-- **Słowa_Kluczowe_ATS**: Słowa kluczowe podzielone na kategorie.
-- **Mapa_CV**: Mapowanie sekcji dla wybranych CV.
-- **Personalizacja**: Arkusz do personalizacji treści dla konkretnej oferty.
-- **KPI**: Podsumowanie statystyk aplikacji.
+## Licencja
+Projekt objęty licencją MIT.

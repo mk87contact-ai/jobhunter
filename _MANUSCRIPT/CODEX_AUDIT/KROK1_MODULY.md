@@ -1,0 +1,22 @@
+| Plik | Status | Składnia | Rola |
+|---|---|---|---|
+| config.py | Istnieje | OK | Moduł |
+| db.py | Istnieje | OK | Moduł |
+| fetchers.py | Istnieje | OK | Moduł |
+| scorer.py | Istnieje | OK | Moduł |
+| validator.py | Istnieje | OK | Moduł |
+| rate_limiter.py | Istnieje | OK | Moduł |
+| main.py | Istnieje | OK | Moduł |
+| report.py | Istnieje | OK | Moduł |
+| export_to_excel.py | Istnieje | OK | Moduł |
+| generate_report_html.py | Istnieje | OK | Moduł |
+| generate_dashboard_data.py | Istnieje | OK | Moduł |
+| monitor.py | Istnieje | OK | Moduł |
+| notifications.py | Istnieje | OK | Moduł |
+| application_folders.py | Istnieje | OK | Moduł |
+| application_workflow.py | Istnieje | OK | Moduł |
+| cv_tailoring.py | Istnieje | OK | Moduł |
+| task_engine.py | Istnieje | OK | Moduł |
+| risk_scorer.py | Istnieje | OK | Moduł |
+| content_library.py | Istnieje | OK | Moduł |
+| personal_brand.py | Istnieje | OK | Moduł |
