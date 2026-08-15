@@ -5,8 +5,10 @@ import logging
 import os
 import html
 import sys
+import monitor
 
 from pathlib import Path
+from urllib.parse import urlparse
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("generate_report_html")
@@ -14,6 +16,15 @@ logger = logging.getLogger("generate_report_html")
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "jobs.db"
 OUTPUT_FILE = BASE_DIR / "raport.html"
+
+def sanitize_url(url):
+    """Walidacja schematu i escaping URL."""
+    if not url:
+        return "#"
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        return "#"
+    return html.escape(url)
 
 # Mapping for industries based on keywords (simplified version)
 INDUSTRY_MAP = {
@@ -86,6 +97,27 @@ def generate_report():
     sys.path.append(str(BASE_DIR))
     from db import compute_funnel_metrics
     funnel_metrics = compute_funnel_metrics()
+    
+    # NEW: API Limits
+    from config import ALERT_THRESHOLD_GROQ_DAILY, ALERT_THRESHOLD_ADZUNA_DAILY, ALERT_THRESHOLD_SERPAPI_MONTHLY
+    limits = monitor.check_limits()
+    
+    def get_color(status):
+        if status == 'OK': return 'green'
+        if status == 'WARNING': return 'orange'
+        return 'red'
+    
+    api_section = f"""
+    <section>
+        <h2>Limity API</h2>
+        <p>Status: <span style="color: {get_color(limits['status'])}"><strong>{limits['status']}</strong></span></p>
+        <ul>
+            <li>Groq (Dzisiaj): {limits['groq']} / {ALERT_THRESHOLD_GROQ_DAILY}</li>
+            <li>Adzuna (Dzisiaj): {limits['adzuna']} / {ALERT_THRESHOLD_ADZUNA_DAILY}</li>
+            <li>SerpApi (Miesiąc): {limits['serpapi']} / {ALERT_THRESHOLD_SERPAPI_MONTHLY}</li>
+        </ul>
+    </section>
+    """
 
     # 6. Recent 20 Offers
     c.execute("SELECT title, company, location, score, classification, url, priority, next_action FROM jobs ORDER BY created_at DESC LIMIT 20")
@@ -215,7 +247,7 @@ def generate_report():
                 </div>
             </div>
         </div>
-
+        {api_section}
         <div class="section-title">Ostatnie 20 ofert</div>
         <table>
             <thead>
@@ -231,16 +263,25 @@ def generate_report():
                 </tr>
             </thead>
             <tbody>
-                {"".join([f'<tr><td>{html.escape(j["title"][:60])}{"..." if len(j["title"]) > 60 else ""}</td><td>{html.escape(j["company"])}</td><td>{html.escape(j["location"])}</td><td>{j["score"]}</td><td><span class="tag tag-{j["classification"].split()[0].lower()}">{j["classification"]}</span></td><td>{j["priority"]}</td><td>{html.escape(j["next_action"] or "")}</td><td><a href="{j["url"]}" target="_blank">Otwórz &rarr;</a></td></tr>' for j in recent_jobs])}
+                {"".join([f'<tr><td>{html.escape(j["title"][:60])}{"..." if len(j["title"]) > 60 else ""}</td><td>{html.escape(j["company"])}</td><td>{html.escape(j["location"])}</td><td>{j["score"]}</td><td><span class="tag tag-{j["classification"].split()[0].lower()}">{j["classification"]}</span></td><td>{j["priority"]}</td><td>{html.escape(j["next_action"] or "")}</td><td><a href="{sanitize_url(j["url"])}" target="_blank">Otwórz &rarr;</a></td></tr>' for j in recent_jobs])}
             </tbody>
         </table>
     </div>
 </body>
 </html>"""
     
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write(html_content)
-    logger.info(f"Raport {OUTPUT_FILE} wygenerowany.")
+    # Atomic write implementation
+    temp_file = OUTPUT_FILE.with_suffix(".html.tmp")
+    try:
+        with open(temp_file, "w", encoding="utf-8") as f:
+            f.write(html_content)
+        os.replace(temp_file, OUTPUT_FILE)
+        logger.info(f"Raport {OUTPUT_FILE} wygenerowany.")
+    except Exception as e:
+        if os.path.exists(temp_file):
+            os.remove(temp_file)
+        logger.error(f"Błąd podczas zapisu raportu: {e}")
+        raise
 
 if __name__ == "__main__":
     generate_report()
