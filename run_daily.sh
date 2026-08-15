@@ -66,11 +66,23 @@ if [ $DASHBOARD_STATUS -ne 0 ]; then
     exit 1
 fi
 
+# Tworzenie manifestu wykonania (run_status)
+RUN_STATUS_FILE="$PROJECT_DIR/.run_status"
+cat <<EOF > "$RUN_STATUS_FILE"
+{
+    "status": "SUCCESS",
+    "timestamp": "$(date '+%Y-%m-%d %H:%M:%S')",
+    "artifacts": ["JobHunter_Dashboard.xlsx", "raport.html", "dashboard_data.json"]
+}
+EOF
+log "Zaktualizowano manifest wykonania: $RUN_STATUS_FILE"
+
 if [ -d ".git" ]; then
     if [ -n "$(git status --porcelain)" ]; then
-        git add -A
+        # Staging only specific generated artifacts
+        git add cron_daily.log JobHunter_Dashboard.xlsx raport.html dashboard_data.json
         git commit -m "daily run $(date +%F_%H-%M)" >> "$LOG_FILE" 2>&1
-        log "Zatwierdzono zmiany w Git."
+        log "Zatwierdzono zmiany w Git (określone pliki)."
     else
         log "Brak zmian do zatwierdzenia w Git."
     fi
