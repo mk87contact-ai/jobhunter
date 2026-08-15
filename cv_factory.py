@@ -1,8 +1,11 @@
 import db
 import json
 import content_library
+import logging
 from datetime import datetime
 from config import CANDIDATE_PROFILE
+
+logger = logging.getLogger("jobhunter.cv_factory")
 
 def _calculate_ats_score(cv_content: dict, job_keywords: list) -> float:
     """Oblicza pokrycie słów kluczowych ATS."""
@@ -131,7 +134,10 @@ def generate_cv(job_id: int, profile_id: int = None, persona: str = "GLOBAL") ->
         json.dumps(cv_data["sections"]), ats_score, readability, "DRAFT", datetime.now().isoformat()
     )
     
-    db.execute_query(query, params)
+    success = db.execute_query(query, params)
+    if not success:
+        logger.error(f"Nie udało się zapisać CV do bazy dla job_id={job_id}")
+        return {}
     
     # Inkrementacja użycia treści
     for item in relevant_content:
