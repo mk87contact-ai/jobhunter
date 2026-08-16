@@ -1,3 +1,4 @@
+import bootstrap_paths  # noqa: F401 (dodaje ścieżki do przeniesionych modułów)
 import json
 import os
 from datetime import datetime
