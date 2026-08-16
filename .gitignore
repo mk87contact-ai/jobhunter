@@ -62,3 +62,6 @@ tmp/
 temp/
 applications/*/
 *.txt
+Obrazy/
+dokumenty_cv/
+jobs_backup_*.db
