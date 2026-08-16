@@ -65,3 +65,7 @@ applications/*/
 Obrazy/
 dokumenty_cv/
 jobs_backup_*.db
+*.pem
+*.key
+credentials*.json
+*_token.txt
